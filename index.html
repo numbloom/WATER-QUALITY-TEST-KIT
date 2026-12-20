@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trekking Water Quality Test Kit — Team 6</title>
+<meta name="description" content="Team 6 · REVA Science Projects · A portable ESP32 water quality test kit for trekkers (TDS, turbidity, temperature).">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="viewport">
+<div id="stage">
+
+  <div id="progress"></div>
+  <div id="section-pill"></div>
+  <div id="toolbar">
+    <div id="timer-box"><span id="timer-display">10:00</span><button class="timer-btn" id="timer-start">Start</button><button class="timer-btn" id="timer-reset">Reset</button></div>
+    <button id="btn-timer">Timer (T)</button>
+    <button id="btn-notes">Notes (N)</button>
+    <button id="btn-overview">Overview (O)</button>
+    <button id="btn-full">Fullscreen (F)</button>
+  </div>
+
+  <svg class="waves" viewBox="0 0 1920 190" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M-100 110 C 200 60 400 160 700 110 S 1300 60 1600 110 S 2000 150 2100 100 V190 H-100Z" fill="#2de2c8" fill-opacity=".10"/>
+    <path d="M-100 140 C 250 100 450 190 800 140 S 1350 100 1700 145 S 2000 170 2100 130 V190 H-100Z" fill="#4cc3ff" fill-opacity=".12"/>
+  </svg>
+
+<div class="slides">
+
+<!-- ===================== 1 · TITLE ===================== -->
+<section class="slide title-slide active" data-section="" data-title="Title — Team 6">
+  <div class="row" style="align-items:center; gap:70px;">
+    <div class="grow">
+      <p class="reveal r1" style="font-size:30px; letter-spacing:.14em; text-transform:uppercase; color:var(--aqua); font-weight:700; margin-bottom:22px;">REVA Science Projects · NSS Kathmandu</p>
+      <h1 class="reveal r2">Trekking <em>Water Quality</em> Test Kit</h1>
+      <p class="reveal r3" style="font-size:38px; color:var(--muted); margin:26px 0 34px; max-width:1100px;">A pocket-size tester that reads the dissolved solids, cloudiness and temperature of trail water.</p>
+      <div class="reveal r4" style="margin-bottom:28px;"><span class="team-badge">TEAM 6</span></div>
+      <div class="chips reveal r5">
+        <span class="chip cap">Yogesh Bhattarai</span>
+        <span class="chip">Pratik Budhathoki</span>
+        <span class="chip">Aanya Roka Magar</span>
+        <span class="chip">Sarosha Aryal</span>
+        <span class="chip">Neeva Nakarmi</span>
+        <span class="chip">Anurag Kushwaha</span>
+      </div>
+    </div>
+    <div class="reveal r3" style="width:420px; flex:none;">
+      <svg viewBox="0 0 420 540" width="420" height="540" xmlns="http://www.w3.org/2000/svg" aria-label="Water drop with TDS, NTU and degrees Celsius">
+        <defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2de2c8"/><stop offset="1" stop-color="#4cc3ff"/></linearGradient></defs>
+        <path d="M210 20 C210 20 60 200 60 330 a150 150 0 0 0 300 0 C360 200 210 20 210 20Z" fill="url(#dg)"/>
+        <path d="M128 340 a82 82 0 0 0 62 82" stroke="#fff" stroke-opacity=".55" stroke-width="14" fill="none" stroke-linecap="round"/>
+        <text x="225" y="290" text-anchor="middle" font-size="50" font-weight="800" style="fill:#04101f">TDS</text>
+        <text x="225" y="348" text-anchor="middle" font-size="50" font-weight="800" style="fill:#04101f">NTU</text>
+        <text x="225" y="406" text-anchor="middle" font-size="50" font-weight="800" style="fill:#04101f">°C</text>
+        <ellipse cx="210" cy="500" rx="120" ry="16" fill="none" stroke="#2de2c8" stroke-opacity=".7" stroke-width="4"/>
+        <ellipse cx="210" cy="500" rx="170" ry="24" fill="none" stroke="#4cc3ff" stroke-opacity=".35" stroke-width="3"/>
+      </svg>
+    </div>
+  </div>
+  <div class="notes"><span class="time">⏱ 15 s</span>
+    <h4>Say</h4>
+    <p>“Good morning. We are Team 6. Our project is the <b>Trekking Water Quality Test Kit</b> — a pocket device that tells a trekker three things about trail water: how much is dissolved in it, how cloudy it is, and its temperature.”</p>
+    <h4>Explain (for teammates)</h4>
+    <ul>
+      <li><b>TDS</b> = Total Dissolved Solids (salts and minerals dissolved in water). <b>NTU</b> = unit of cloudiness. <b>°C</b> = temperature.</li>
+      <li>The captain introduces the team; each member just says their name. Do not read the slide — look at the judges.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== 2 · PROBLEM ===================== -->
+<section class="slide" data-section="1 · Introduction · 2 min" data-title="The problem">
+  <div class="slide-header reveal r1"><h2 class="slide-title">The Problem: You Can’t <em>See</em> What’s in Trail Water</h2></div>
+  <div class="body">
+    <div class="grid-3">
+      <div class="card sky reveal r2"><div class="num">1</div><h3>No pure source</h3><p>Trekkers refill from streams, ponds and lakes. A shop or tap can be days away.</p></div>
+      <div class="card amber reveal r3"><div class="num">2</div><h3>Eyes can’t judge</h3><p>Clear water can still carry germs. Muddy water can be harmless silt.</p></div>
+      <div class="card coral reveal r4"><div class="num">3</div><h3>So people guess</h3><p>A bad guess can make a trekker sick, far from any help.</p></div>
+    </div>
+    <div class="callout good reveal r5">Our kit replaces guessing with <b>measurements</b> — three numbers on a small screen.</div>
+  </div>
+  <div class="notes"><span class="time">⏱ 30 s</span>
+    <h4>Say</h4>
+    <p>“Imagine you are on a trek in Nepal and your bottle is empty. The only water is a stream or a pond. It looks fine — but you cannot know. Looking at water does not tell you what is in it. Our kit gives you numbers instead of a guess.”</p>
+    <h4>Explain</h4>
+    <ul>
+      <li>Be honest: the kit does <b>not</b> detect germs (we say this clearly on the “limits” slide). It measures physical properties that help choose the better source and decide how carefully to treat it.</li>
+    </ul>
+    <h4>If asked</h4><p>“Why not just boil everything?” — Boiling is still essential (we recommend it), but fuel is limited on treks, and very muddy or salty water needs different handling. Knowing the water quality helps choose the better source.</p>
+  </div>
+</section>
+
+<!-- ===================== 3 · NICHE ===================== -->
+<section class="slide" data-section="1 · Introduction · 2 min" data-title="The niche — who and where">
+  <div class="slide-header reveal r1"><h2 class="slide-title">The Niche: <em>Who</em> Needs It, and <em>Where</em>?</h2></div>
+  <div class="body">
+    <div class="grid-3">
+      <div class="card aqua reveal r2"><h3>👤 Who</h3><p>Trekkers, trekking guides and porters, school and adventure groups.</p></div>
+      <div class="card sky reveal r3"><h3>⛰️ Where</h3><p>High trails in Nepal — Annapurna, Langtang, Everest regions — days from any shop.</p></div>
+      <div class="card amber reveal r4"><h3>🎒 Why now</h3><p>Carrying 10 days of bottled water is heavy and leaves plastic waste, so people drink from the trail.</p></div>
+    </div>
+    <div class="callout reveal r5"><b>Our user:</b> a trekker with <b>no pure water source nearby</b> who still must choose which stream, pond or lake to drink from.</div>
+  </div>
+  <div class="notes"><span class="time">⏱ 30 s</span>
+    <h4>Say</h4>
+    <p>“Our user is not everybody. It is a trekker, guide or porter on a high trail in Nepal, where the nearest shop is days away and carrying all your water is not realistic.”</p>
+    <h4>Explain</h4>
+    <ul>
+      <li><b>Niche</b> = a specific group of people with a specific need. “Everyone needs water” is too wide; “trekkers with no pure source nearby” is a niche.</li>
+      <li>The three regions are popular trekking areas in Nepal — you can name any trail your team knows.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== 4 · DEVICE & PARTS ===================== -->
+<section class="slide" data-section="1 · Introduction · 2 min" data-title="Our device and main parts">
+  <div class="slide-header reveal r1"><h2 class="slide-title">Meet the <em>Water Quality Test Kit</em></h2><p class="slide-sub">Six main parts, each with one job.</p></div>
+  <div class="body">
+    <div class="grid-3" style="grid-template-rows:1fr 1fr; flex:1;">
+      <div class="card aqua reveal r2"><h3>ESP32</h3><p>The <b>brain</b>: a tiny computer that reads the sensors.</p></div>
+      <div class="card sky reveal r2"><h3>TDS sensor</h3><p>Measures <b>dissolved solids</b> (salts, minerals).</p></div>
+      <div class="card violet reveal r3"><h3>Turbidity sensor</h3><p>Measures how <b>cloudy</b> the water is.</p></div>
+      <div class="card amber reveal r3"><h3>DS18B20 probe</h3><p>Measures water <b>temperature</b>.</p></div>
+      <div class="card sky reveal r4"><h3>OLED display</h3><p>Shows the three <b>readings</b>.</p></div>
+      <div class="card coral reveal r4"><h3>Battery + XL6009</h3><p>3.7 V Li-ion battery, <b>boosted to 5 V</b>.</p></div>
+    </div>
+  </div>
+  <div class="notes"><span class="time">⏱ 45 s</span>
+    <h4>Say</h4>
+    <p>“The kit has six main parts. The ESP32 is the brain. Three sensors touch the water: one for dissolved solids, one for cloudiness, one for temperature. An OLED screen shows the readings, and a rechargeable battery with a boost converter powers everything.”</p>
+    <h4>Explain every part in plain words</h4>
+    <ul>
+      <li><b>ESP32</b>: a small, cheap computer-on-a-chip. It runs our program, reads voltages from sensors, and talks to the screen.</li>
+      <li><b>TDS sensor</b>: two metal pins in the water; it checks how well the water carries electricity — more dissolved salts = better conduction.</li>
+      <li><b>Turbidity sensor</b>: shines infrared light through water and measures how much arrives on the other side.</li>
+      <li><b>DS18B20</b>: a waterproof digital thermometer on a cable.</li>
+      <li><b>OLED</b>: a small screen where each pixel makes its own light, so it is bright and uses little power.</li>
+      <li><b>Li-ion battery</b>: 3.7 V rechargeable cell (like in a phone). <b>XL6009</b>: a boost converter that raises 3.7 V to 5 V.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== 5 · SENSE → PROCESS → SHOW ===================== -->
+<section class="slide" data-section="2 · Device Information · 4 min" data-title="How it works: sense, process, show">
+  <div class="slide-header reveal r1"><h2 class="slide-title">How It Works: <em>Sense → Process → Show</em></h2></div>
+  <div class="body">
+    <div class="row" style="flex:1;">
+      <div class="card sky grow reveal r2"><h3>1 · SENSE</h3><p>Three probes touch the water:</p><ul class="dots"><li>TDS</li><li>Turbidity</li><li>Temperature</li></ul></div>
+      <div class="arrow reveal r3">➜</div>
+      <div class="card aqua grow reveal r3"><h3>2 · PROCESS</h3><p>The ESP32:</p><ul class="dots"><li>reads each sensor 20×</li><li>averages the readings</li><li>corrects for temperature</li><li>converts to ppm, V, °C</li></ul></div>
+      <div class="arrow reveal r4">➜</div>
+      <div class="card amber grow reveal r4"><h3>3 · SHOW</h3><p>The OLED displays:</p><ul class="dots"><li>TDS in ppm</li><li>Clarity in volts</li><li>Temperature in °C</li></ul></div>
+    </div>
+    <div class="callout reveal r5">⚡ <b>Power:</b> 3.7 V battery → XL6009 boost → 5 V → runs the ESP32 and the 5 V turbidity sensor.</div>
+  </div>
+  <div class="notes"><span class="time">⏱ 20 s</span>
+    <h4>Say</h4>
+    <p>“Every measuring device works in three steps: sense, process, show. Our probes sense, the ESP32 processes, and the OLED shows.”</p>
+    <h4>Explain</h4>
+    <ul>
+      <li>Sensors do not output “ppm” or “°C” directly. Two of them output a <b>voltage</b>; the ESP32 turns the voltage into a number using maths (see the “Math inside” slide). The DS18B20 sends the temperature digitally.</li>
+      <li>“Averages 20 readings” = takes 20 quick samples and uses the average so one random spike does not ruin the result.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== 6 · SPECS TABLE ===================== -->
+<section class="slide" data-section="2 · Device Information · 4 min" data-title="Parts and specifications">
+  <div class="slide-header reveal r1"><h2 class="slide-title">Parts &amp; <em>Specifications</em></h2></div>
+  <div class="body">
+    <table class="spec reveal r2">
+      <thead><tr><th>Part</th><th>Specification</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>ESP32-WROOM</td><td>3.3 V logic · 240 MHz · 12-bit ADC</td><td>Brain: reads sensors, runs code</td></tr>
+        <tr><td>Analog TDS sensor</td><td>3.3–5.5 V in · 0–2.3 V out · 0–1000 ppm</td><td>Dissolved solids</td></tr>
+        <tr><td>Turbidity sensor</td><td>5 V · about 40 mA · 0–4.5 V out</td><td>Cloudiness</td></tr>
+        <tr><td>DS18B20 probe</td><td>3–5.5 V · digital 1-Wire · ±0.5 °C</td><td>Temperature</td></tr>
+        <tr><td>1.3″ OLED</td><td>3.3 V · I2C (2 wires)</td><td>Shows the readings</td></tr>
+        <tr><td>Li-ion battery</td><td>3.7 V (3.0–4.2 V) · 1200 mAh</td><td>Portable power</td></tr>
+        <tr><td>XL6009 boost</td><td>3.7 V in → 5.0 V out (trimmer)</td><td>5 V for ESP32 VIN + turbidity</td></tr>
+      </tbody>
+    </table>
+    <p class="muted reveal r3" style="font-size:24px;">Typical datasheet values for these module types.</p>
+  </div>
+  <div class="notes"><span class="time">⏱ 20 s</span>
+    <h4>Say</h4>
+    <p>“Here are the parts and their key numbers. The important point: the ESP32 works at 3.3 volts, but the turbidity sensor needs 5 volts — that is why we added a boost converter.”</p>
+    <h4>Explain the columns</h4>
+    <ul>
+      <li><b>V (volt)</b>: electrical “pressure”. <b>mA (milliamp)</b>: how much current a part draws. <b>mAh</b>: battery size — 1200 mAh could supply 1200 mA for one hour, or 120 mA for ten hours.</li>
+      <li><b>12-bit ADC</b>: converts a voltage into a number from 0 to 4095 (2<sup>12</sup> = 4096 steps).</li>
+      <li><b>1-Wire / I2C</b>: ways for chips to talk using very few wires (DS18B20 uses 1-Wire, the OLED uses I2C).</li>
+      <li><b>0–2.3 V out</b> (TDS): safe for the ESP32 pin directly. <b>0–4.5 V out</b> (turbidity): too high — that is why it gets a voltage divider.</li>
+    </ul>
+    <h4>If asked</h4><p>“Where did these numbers come from?” — From the datasheets of these standard module types; check the label on your own modules before the exhibition.</p>
+  </div>
+</section>
+
+<!-- ===================== 7 · CIRCUIT DIAGRAM ===================== -->
+<section class="slide" data-section="2 · Device Information · 4 min" data-title="Circuit diagram">
+  <div class="slide-header reveal r1"><h2 class="slide-title">Circuit <em>Diagram</em></h2></div>
+  <div class="body reveal r2" style="justify-content:center;">
+<svg class="diagram" id="svg-circuit" viewBox="0 0 1720 745" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circuit diagram of the water quality test kit">
+<style>
+  .w{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+  .blk{fill:rgba(255,255,255,.08);stroke:#4cc3ff;stroke-width:3}
+  .esp{fill:rgba(45,226,200,.10);stroke:#2de2c8;stroke-width:4}
+  .pt{font-size:25px;font-weight:600}
+  .ttl{font-size:30px;font-weight:800}
+  .sm{font-size:23px;font-weight:600;fill:#ffd166}
+  .res{fill:#06203a;stroke:#eaf6ff;stroke-width:3}
+  .dot{fill:#eaf6ff}
+</style>
+<!-- power wires -->
+<path class="w" style="stroke:#ff8f5a" d="M170 160 H250"/>
+<path class="w" style="stroke:#8aa0b8" d="M170 225 H250"/>
+<path class="w" style="stroke:#ff4d6d" d="M470 160 H700"/>
+<path class="w" style="stroke:#8aa0b8" d="M470 225 H700"/>
+<path class="w" style="stroke:#ff4d6d" d="M600 160 V430 H470"/>
+<path class="w" style="stroke:#8aa0b8" d="M470 485 H560 V225"/>
+<circle class="dot" cx="600" cy="160" r="8"/><circle class="dot" cx="560" cy="225" r="8"/>
+<!-- turbidity signal + divider -->
+<path class="w" style="stroke:#ff8ad8" d="M470 545 H510"/>
+<path class="w" style="stroke:#ff8ad8" d="M590 545 H700"/>
+<path class="w" style="stroke:#ff8ad8" d="M640 545 V580"/>
+<path class="w" style="stroke:#8aa0b8" d="M640 640 V662"/>
+<path class="w" style="stroke:#8aa0b8" d="M618 662 H662 M626 674 H654 M634 686 H646"/>
+<rect class="res" x="510" y="531" width="80" height="28" rx="4"/>
+<rect class="res" x="628" y="580" width="24" height="60" rx="4"/>
+<circle class="dot" cx="640" cy="545" r="8"/>
+<text class="sm" x="550" y="516" text-anchor="middle">10 kΩ</text>
+<text class="sm" x="618" y="616" text-anchor="end">20 kΩ</text>
+<text class="sm" x="250" y="712">divider: 4.5 V → 3.0 V</text>
+<!-- 3.3 V and GND rails (right) -->
+<path class="w" style="stroke:#ffd166" d="M1000 100 H1300"/>
+<path class="w" style="stroke:#ffd166" d="M1050 100 V485"/>
+<path class="w" style="stroke:#ffd166" d="M1050 300 H1300"/>
+<path class="w" style="stroke:#ffd166" d="M1050 485 H1300"/>
+<path class="w" style="stroke:#8aa0b8" d="M1000 140 H1300"/>
+<path class="w" style="stroke:#8aa0b8" d="M1090 140 V525"/>
+<path class="w" style="stroke:#8aa0b8" d="M1090 380 H1300"/>
+<path class="w" style="stroke:#8aa0b8" d="M1090 525 H1300"/>
+<circle class="dot" cx="1050" cy="100" r="8"/><circle class="dot" cx="1050" cy="300" r="8"/><circle class="dot" cx="1050" cy="485" r="8"/>
+<circle class="dot" cx="1090" cy="140" r="8"/><circle class="dot" cx="1090" cy="380" r="8"/><circle class="dot" cx="1090" cy="525" r="8"/>
+<!-- signals -->
+<path class="w" style="stroke:#2de2c8" d="M1000 190 H1300"/>
+<path class="w" style="stroke:#7ee081" d="M1000 340 H1300"/>
+<path class="w" style="stroke:#ffd166" d="M1240 300 V340"/>
+<rect class="res" x="1228" y="308" width="24" height="24" rx="4"/>
+<circle class="dot" cx="1240" cy="300" r="8"/><circle class="dot" cx="1240" cy="340" r="8"/>
+<text class="sm" x="1216" y="327" text-anchor="end">4.7 kΩ</text>
+<path class="w" style="stroke:#4cc3ff" d="M1000 570 H1300"/>
+<path class="w" style="stroke:#b39dff" d="M1000 610 H1300"/>
+
+<!-- battery -->
+<rect class="blk" x="20" y="110" width="150" height="150" rx="14" style="stroke:#ff8f5a"/>
+<text class="ttl" x="95" y="160" text-anchor="middle">Li-ion</text>
+<text class="pt" x="95" y="195" text-anchor="middle">3.7 V</text>
+<text class="pt" x="95" y="228" text-anchor="middle">1200 mAh</text>
+<text class="pt" x="182" y="150" style="fill:#ff8f5a">+</text><text class="pt" x="182" y="216" style="fill:#8aa0b8">−</text>
+<!-- XL6009 -->
+<rect class="blk" x="250" y="95" width="220" height="190" rx="14" style="stroke:#ff4d6d"/>
+<text class="ttl" x="360" y="135" text-anchor="middle">XL6009</text>
+<text class="pt" x="360" y="268" text-anchor="middle">boost 3.7 → 5 V</text>
+<text class="pt" x="262" y="167">IN+</text><text class="pt" x="262" y="232">IN−</text>
+<text class="pt" x="458" y="167" text-anchor="end">OUT+</text><text class="pt" x="458" y="232" text-anchor="end">OUT−</text>
+<!-- turbidity -->
+<rect class="blk" x="250" y="345" width="220" height="295" rx="14" style="stroke:#ff8ad8"/>
+<text class="ttl" x="268" y="388">Turbidity</text>
+<text class="pt" x="268" y="418">sensor</text>
+<text class="pt" x="458" y="437" text-anchor="end">VCC</text>
+<text class="pt" x="458" y="492" text-anchor="end">GND</text>
+<text class="pt" x="458" y="552" text-anchor="end">A0</text>
+<text class="pt" x="458" y="607" text-anchor="end" style="fill:#9fbbd6">D0 · not used</text>
+<!-- ESP32 -->
+<rect class="esp" x="700" y="40" width="300" height="650" rx="20"/>
+<text class="ttl" x="850" y="430" text-anchor="middle">ESP32</text>
+<text class="pt" x="850" y="464" text-anchor="middle">WROOM DevKit</text>
+<text class="pt" x="715" y="167">VIN (5 V)</text>
+<text class="pt" x="715" y="232">GND</text>
+<text class="pt" x="715" y="552">GPIO35</text>
+<text class="pt" x="985" y="107" text-anchor="end">3V3</text>
+<text class="pt" x="985" y="147" text-anchor="end">GND</text>
+<text class="pt" x="985" y="197" text-anchor="end">GPIO34</text>
+<text class="pt" x="985" y="347" text-anchor="end">GPIO4</text>
+<text class="pt" x="985" y="577" text-anchor="end">GPIO21</text>
+<text class="pt" x="985" y="617" text-anchor="end">GPIO22</text>
+<!-- TDS -->
+<rect class="blk" x="1300" y="60" width="260" height="155" rx="14" style="stroke:#2de2c8"/>
+<text class="ttl" x="1545" y="100" text-anchor="end">TDS</text><text class="pt" x="1545" y="132" text-anchor="end">sensor</text>
+<text class="pt" x="1314" y="107">+</text><text class="pt" x="1314" y="147">−</text><text class="pt" x="1314" y="197">A</text>
+<!-- DS18B20 -->
+<rect class="blk" x="1300" y="260" width="260" height="160" rx="14" style="stroke:#7ee081"/>
+<text class="ttl" x="1545" y="300" text-anchor="end">DS18B20</text><text class="pt" x="1545" y="332" text-anchor="end">temp probe</text>
+<text class="pt" x="1314" y="307">VCC</text><text class="pt" x="1314" y="347">DATA</text><text class="pt" x="1314" y="387">GND</text>
+<!-- OLED -->
+<rect class="blk" x="1300" y="450" width="260" height="215" rx="14"/>
+<text class="ttl" x="1545" y="492" text-anchor="end">OLED</text><text class="pt" x="1545" y="524" text-anchor="end">1.3″ I2C</text>
+<text class="pt" x="1314" y="492">VCC</text><text class="pt" x="1314" y="532">GND</text><text class="pt" x="1314" y="577">SDA</text><text class="pt" x="1314" y="617">SCL</text>
+<!-- legend -->
+<g class="pt">
+  <path class="w" style="stroke:#ff4d6d" d="M1080 715 H1120"/><text x="1130" y="723">5 V</text>
+  <path class="w" style="stroke:#ffd166" d="M1220 715 H1260"/><text x="1270" y="723">3.3 V</text>
+  <path class="w" style="stroke:#ff8f5a" d="M1370 715 H1410"/><text x="1420" y="723">3.7 V</text>
+  <path class="w" style="stroke:#8aa0b8" d="M1520 715 H1560"/><text x="1570" y="723">GND</text>
+</g>
+</svg>
+  </div>
+  <div class="notes"><span class="time">⏱ 50 s — the most important diagram</span>
+    <h4>Say (follow the wires left to right)</h4>
+    <p>“Start on the left. The 3.7 V battery feeds the XL6009 boost converter, which makes a steady 5 volts. The 5 volts goes to the ESP32’s VIN pin and to the turbidity sensor. The ESP32 then makes its own 3.3 volts, which powers the TDS sensor, the temperature probe and the screen. Signals come back on the coloured wires: TDS on GPIO34, turbidity on GPIO35 through two resistors, temperature on GPIO4, and the screen uses GPIO21 and GPIO22.”</p>
+    <h4>Explain the symbols</h4>
+    <ul>
+      <li><b>Dots</b> = wires joined. <b>Crossing without a dot</b> = wires NOT connected.</li>
+      <li><b>GND</b> = ground, the 0 V return path. Every part shares it.</li>
+      <li><b>VIN</b> = the ESP32 input for 5 V. <b>3V3</b> = the ESP32 output of regulated 3.3 V.</li>
+      <li><b>10 kΩ + 20 kΩ</b> = voltage divider that shrinks the turbidity output (up to 4.5 V) to 3.0 V so the ESP32 pin is safe.</li>
+      <li><b>4.7 kΩ</b> on the temperature probe = pull-up resistor (needed by the 1-Wire data line).</li>
+      <li><b>D0</b> on the turbidity module is a simple on/off output we do not use.</li>
+    </ul>
+    <h4>Check before presenting</h4><p>Compare this diagram with your real board. If any wire differs, tell the slide-maker so it can be corrected — judges will trace it.</p>
+  </div>
+</section>
+
+<!-- ===================== 8 · PIN MAP ===================== -->
+<section class="slide" data-section="2 · Device Information · 4 min" data-title="Pin connections">
+  <div class="slide-header reveal r1"><h2 class="slide-title">Pin <em>Connections</em></h2><p class="slide-sub">Which wire goes where.</p></div>
+  <div class="body">
+    <div class="grid-2" style="flex:1;">
+      <div class="card aqua reveal r2"><h3>TDS sensor</h3>
+        <div class="pin"><span>+</span><b>3V3</b></div><div class="pin"><span>−</span><b>GND</b></div><div class="pin"><span>A (signal)</span><b>GPIO34</b></div></div>
+      <div class="card violet reveal r2"><h3>Turbidity sensor</h3>
+        <div class="pin"><span>VCC</span><b>5 V rail (boost)</b></div><div class="pin"><span>GND</span><b>GND</b></div><div class="pin"><span>A0 (via 10k / 20k)</span><b>GPIO35</b></div><div class="pin"><span>D0</span><b class="muted">not used</b></div></div>
+      <div class="card amber reveal r3"><h3>DS18B20 probe</h3>
+        <div class="pin"><span>Red · VCC</span><b>3V3</b></div><div class="pin"><span>Black · GND</span><b>GND</b></div><div class="pin"><span>Yellow · DATA</span><b>GPIO4</b></div></div>
+      <div class="card sky reveal r3"><h3>1.3″ I2C OLED</h3>
+        <div class="pin"><span>VCC</span><b>3V3</b></div><div class="pin"><span>GND</span><b>GND</b></div><div class="pin"><span>SDA</span><b>GPIO21</b></div><div class="pin"><span>SCL</span><b>GPIO22</b></div></div>
+    </div>
+  </div>
+  <div class="notes"><span class="time">⏱ 15 s (skim — the diagram already showed this)</span>
+    <h4>Say</h4><p>“Here is the same wiring as a table, for anyone who wants the exact pins.”</p>
+    <h4>Explain</h4>
+    <ul>
+      <li><b>GPIO</b> = General-Purpose Input/Output: the numbered metal pins on the ESP32 where we attach wires.</li>
+      <li><b>Why GPIO34 and GPIO35?</b> They are <b>input-only ADC1</b> pins — built for reading analog voltages — and ADC1 keeps working even if Wi-Fi is switched on later (ADC2 pins do not).</li>
+      <li><b>SDA / SCL</b> = the data and clock wires of I2C. GPIO21 and GPIO22 are the ESP32’s default I2C pins.</li>
+      <li>Colours of the DS18B20 wires: red = power, black = ground, yellow (or white) = data.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== 9 · POWER ===================== -->
+<section class="slide" data-section="2 · Device Information · 4 min" data-title="Power system: 3.7 V to 5 V">
+  <div class="slide-header reveal r1"><h2 class="slide-title">Power: From 3.7 V Battery to <em>5 V</em></h2></div>
+  <div class="body">
+    <div class="reveal r2">
+<svg class="diagram" id="svg-power" viewBox="0 0 1720 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Power chain: battery, boost converter, 5 V rail, ESP32 and sensors">
+<defs><marker id="pa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#eaf6ff"/></marker></defs>
+<style>.b{fill:rgba(255,255,255,.08);stroke-width:3.5}.t{font-size:30px;font-weight:800}.p{font-size:25px;font-weight:600}.l{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}</style>
+<rect class="b" x="10" y="105" width="250" height="120" rx="16" style="stroke:#ff8f5a"/>
+<text class="t" x="135" y="150" text-anchor="middle">Li-ion cell</text><text class="p" x="135" y="188" text-anchor="middle">3.7 V · 3.0–4.2 V</text>
+<path class="l" style="stroke:#ff8f5a" marker-end="url(#pa)" d="M262 165 H345"/>
+<rect class="b" x="350" y="95" width="270" height="140" rx="16" style="stroke:#ff4d6d"/>
+<text class="t" x="485" y="145" text-anchor="middle">XL6009</text><text class="p" x="485" y="185" text-anchor="middle">boost converter</text><text class="p" x="485" y="218" text-anchor="middle">steps voltage UP</text>
+<path class="l" style="stroke:#ff4d6d" d="M622 165 H720"/>
+<text class="p" x="675" y="145" text-anchor="middle" style="fill:#ff7b8f">5.0 V</text>
+<path class="l" style="stroke:#ff4d6d" d="M720 85 V255"/>
+<path class="l" style="stroke:#ff4d6d" marker-end="url(#pa)" d="M720 85 H815"/>
+<path class="l" style="stroke:#ff4d6d" marker-end="url(#pa)" d="M720 255 H815"/>
+<rect class="b" x="820" y="20" width="340" height="140" rx="16" style="stroke:#2de2c8"/>
+<text class="t" x="990" y="68" text-anchor="middle">ESP32 · VIN</text><text class="p" x="990" y="106" text-anchor="middle">on-board regulator</text><text class="p" x="990" y="138" text-anchor="middle">5 V → 3.3 V</text>
+<rect class="b" x="820" y="195" width="340" height="115" rx="16" style="stroke:#ff8ad8"/>
+<text class="t" x="990" y="245" text-anchor="middle">Turbidity sensor</text><text class="p" x="990" y="284" text-anchor="middle">runs on 5 V</text>
+<path class="l" style="stroke:#ffd166" marker-end="url(#pa)" d="M1162 90 H1255"/>
+<text class="p" x="1208" y="70" text-anchor="middle" style="fill:#ffd166">3.3 V</text>
+<rect class="b" x="1260" y="20" width="450" height="140" rx="16" style="stroke:#ffd166"/>
+<text class="t" x="1485" y="68" text-anchor="middle">TDS · DS18B20 · OLED</text><text class="p" x="1485" y="106" text-anchor="middle">all run on 3.3 V</text><text class="p" x="1485" y="138" text-anchor="middle">(from the ESP32)</text>
+</svg>
+    </div>
+    <div class="grid-3">
+      <div class="card sky reveal r3"><p><b>Why boost?</b> A Li-ion cell gives 4.2 V (full) down to 3.0 V (empty) — too low for 5 V parts.</p></div>
+      <div class="card aqua reveal r4"><p><b>One battery, two voltages:</b> 5 V for ESP32 VIN + turbidity; 3.3 V made by the ESP32.</p></div>
+      <div class="card amber reveal r5"><p><b>Run-time:</b> about <span class="a">4–5 hours</span> per charge (calculated estimate).</p></div>
+    </div>
+  </div>
+  <div class="notes"><span class="time">⏱ 35 s</span>
+    <h4>Say</h4>
+    <p>“A lithium-ion cell is 3.7 volts, but our turbidity sensor and the ESP32’s VIN input want 5 volts. So we use a boost converter, the XL6009, which steps the voltage up. The ESP32 then makes 3.3 volts for the other parts.”</p>
+    <h4>Explain</h4>
+    <ul>
+      <li><b>Boost converter</b> (step-up): rapidly switches current through a coil to raise voltage. A <b>buck</b> converter does the opposite (steps down). Nothing is free: raising voltage means the battery supplies <i>more</i> current.</li>
+      <li>The XL6009 has a small <b>trimmer screw</b>. Set it with a multimeter until the output reads 5.00 V <i>before</i> connecting the ESP32.</li>
+      <li><b>Run-time maths</b> (assumptions: 150 mA load at 5 V, 85 % converter efficiency): battery current = (5 V × 0.15 A) ÷ (0.85 × 3.7 V) ≈ 0.24 A. 1.2 Ah ÷ 0.24 A ≈ 5 h ideal, about 4 h with 80 % usable capacity. This is an <b>estimate</b>; the real value should be measured.</li>
+    </ul>
+    <h4>If asked</h4><p>“How do you charge it?” — With a protected USB Li-ion charger module (e.g. TP4056). Never charge a bare Li-ion cell directly.</p>
+  </div>
+</section>
+
+<!-- ===================== 10 · FLOWCHART ===================== -->
+<section class="slide" data-section="2 · Device Information · 4 min" data-title="Flowchart: how the program runs">
+  <div class="slide-header reveal r1"><h2 class="slide-title">Working <em>Flowchart</em></h2><p class="slide-sub">What the ESP32 does, step by step.</p></div>
+  <div class="body">
+    <div class="reveal r2">
+<svg class="diagram" id="svg-flow" viewBox="0 0 1720 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flowchart of the program">
+<defs><marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#eaf6ff"/></marker></defs>
+<style>.fb{fill:rgba(255,255,255,.08);stroke:#4cc3ff;stroke-width:3.5}.ft{font-size:26px;font-weight:700}.fn{font-size:28px;font-weight:800;fill:#04101f}.fa{fill:none;stroke:#eaf6ff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}</style>
+<g>
+<rect class="fb" x="0" y="70" width="214" height="160" rx="18"/><circle cx="107" cy="70" r="25" fill="#2de2c8"/><text class="fn" x="107" y="80" text-anchor="middle">1</text><text class="ft" x="107" y="146" text-anchor="middle">Power on</text><text class="ft" x="107" y="184" text-anchor="middle">5 V from boost</text>
+<rect class="fb" x="251" y="70" width="214" height="160" rx="18"/><circle cx="358" cy="70" r="25" fill="#2de2c8"/><text class="fn" x="358" y="80" text-anchor="middle">2</text><text class="ft" x="358" y="146" text-anchor="middle">Start OLED</text><text class="ft" x="358" y="184" text-anchor="middle">+ sensors</text>
+<rect class="fb" x="502" y="70" width="214" height="160" rx="18"/><circle cx="609" cy="70" r="25" fill="#2de2c8"/><text class="fn" x="609" y="80" text-anchor="middle">3</text><text class="ft" x="609" y="146" text-anchor="middle">Read each</text><text class="ft" x="609" y="184" text-anchor="middle">sensor 20×</text>
+<rect class="fb" x="753" y="70" width="214" height="160" rx="18"/><circle cx="860" cy="70" r="25" fill="#2de2c8"/><text class="fn" x="860" y="80" text-anchor="middle">4</text><text class="ft" x="860" y="146" text-anchor="middle">Average</text><text class="ft" x="860" y="184" text-anchor="middle">→ one value</text>
+<rect class="fb" x="1004" y="70" width="214" height="160" rx="18"/><circle cx="1111" cy="70" r="25" fill="#2de2c8"/><text class="fn" x="1111" y="80" text-anchor="middle">5</text><text class="ft" x="1111" y="146" text-anchor="middle">Correct for</text><text class="ft" x="1111" y="184" text-anchor="middle">temperature</text>
+<rect class="fb" x="1255" y="70" width="214" height="160" rx="18"/><circle cx="1362" cy="70" r="25" fill="#2de2c8"/><text class="fn" x="1362" y="80" text-anchor="middle">6</text><text class="ft" x="1362" y="146" text-anchor="middle">Convert to</text><text class="ft" x="1362" y="184" text-anchor="middle">ppm · V · °C</text>
+<rect class="fb" x="1506" y="70" width="214" height="160" rx="18" style="stroke:#ffc24a"/><circle cx="1613" cy="70" r="25" fill="#ffc24a"/><text class="fn" x="1613" y="80" text-anchor="middle">7</text><text class="ft" x="1613" y="146" text-anchor="middle">Show on OLED</text><text class="ft" x="1613" y="184" text-anchor="middle">wait 1 second</text>
+</g>
+<path class="fa" marker-end="url(#fa)" d="M216 150 H249"/><path class="fa" marker-end="url(#fa)" d="M467 150 H500"/><path class="fa" marker-end="url(#fa)" d="M718 150 H751"/><path class="fa" marker-end="url(#fa)" d="M969 150 H1002"/><path class="fa" marker-end="url(#fa)" d="M1220 150 H1253"/><path class="fa" marker-end="url(#fa)" d="M1471 150 H1504"/>
+<path class="fa" style="stroke:#ffc24a" marker-end="url(#fa)" d="M1613 232 V295 H609 V234"/>
+<text class="ft" x="1110" y="282" text-anchor="middle" style="fill:#ffc24a">repeat forever</text>
+</svg>
+    </div>
+    <div class="grid-3">
+      <div class="card sky reveal r3"><p><b>20 readings</b> are averaged because wires and water make the signal jumpy.</p></div>
+      <div class="card aqua reveal r4"><p><b>Temperature</b> is read first so the TDS value can be corrected.</p></div>
+      <div class="card amber reveal r5"><p><b>The loop</b> runs again and again, so the screen always shows live numbers.</p></div>
+    </div>
+  </div>
+  <div class="notes"><span class="time">⏱ 30 s</span>
+    <h4>Say</h4>
+    <p>“When we switch on, the ESP32 starts the screen and the sensors. Then it loops forever: read each sensor twenty times, average them, correct for temperature, convert to real units and show them on the screen, then wait one second and repeat.”</p>
+    <h4>Explain</h4>
+    <ul>
+      <li><b>Flowchart</b>: boxes = actions, arrows = order. The orange arrow is a <b>loop</b> — in Arduino code this is the <span class="mono">loop()</span> function, which repeats automatically.</li>
+      <li><b>Average / filter</b>: the ESP32’s analog input is a bit noisy. Taking 20 samples and averaging gives a steady number.</li>
+      <li><b>Temperature correction</b>: water conducts electricity better when warm, so a raw TDS number would read too high in warm water and too low in cold stream water.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== 11 · READING THE NUMBERS ===================== -->
+<section class="slide" data-section="2 · Device Information · 4 min" data-title="Reading the numbers and reference limits">
+  <div class="slide-header reveal r1"><h2 class="slide-title">Reading the <em>Numbers</em></h2><p class="slide-sub">The screen shows readings — not a “safe / unsafe” verdict.</p></div>
+  <div class="body">
+    <div class="row" style="flex:1; align-items:center;">
+      <div class="reveal r2" style="width:600px; flex:none;">
+<svg class="diagram" id="svg-oled" viewBox="0 0 620 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Example OLED screen">
+<rect x="5" y="5" width="610" height="400" rx="30" fill="#0a0f18" stroke="#4cc3ff" stroke-width="5"/>
+<rect x="35" y="35" width="550" height="340" rx="10" fill="#000"/>
+<text x="65" y="115" font-size="52" font-weight="700" style="fill:#2de2c8;font-family:Consolas,'Courier New',monospace">TDS   142 ppm</text>
+<text x="65" y="205" font-size="52" font-weight="700" style="fill:#4cc3ff;font-family:Consolas,'Courier New',monospace">Clarity 4.05 V</text>
+<text x="65" y="295" font-size="52" font-weight="700" style="fill:#ffc24a;font-family:Consolas,'Courier New',monospace">Temp   11.3 °C</text>
+<text x="310" y="432" text-anchor="middle" font-size="24" style="fill:#9fbbd6">Example layout — numbers illustrative</text>
+</svg>
+      </div>
+      <div class="grow" style="display:flex; flex-direction:column; gap:20px;">
+        <div class="card aqua reveal r3" style="padding:20px 28px;"><h3 style="font-size:34px;">TDS (ppm)</h3><p style="font-size:28px;">WHO taste scale: &lt;300 excellent · 300–600 good · 600–900 fair · 900–1200 poor · &gt;1200 unacceptable. <b>Nepal limit: 1000 mg/L.</b></p></div>
+        <div class="card sky reveal r4" style="padding:20px 28px;"><h3 style="font-size:34px;">Clarity (volts)</h3><p style="font-size:28px;"><b>Higher voltage = clearer water.</b> Nepal limit: turbidity 5 NTU (10 if no alternative).</p></div>
+        <div class="card amber reveal r5" style="padding:20px 28px;"><h3 style="font-size:34px;">Temperature (°C)</h3><p style="font-size:28px;">No health limit — used to <b>correct</b> the TDS reading.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="notes"><span class="time">⏱ 40 s</span>
+    <h4>Say</h4>
+    <p>“The screen shows three live readings. We deliberately do not print ‘safe’ or ‘unsafe’, because our sensors cannot see germs or chemicals and they are not laboratory-accurate. Instead we give the numbers and the reference limits, so the trekker can compare.”</p>
+    <h4>Explain</h4>
+    <ul>
+      <li><b>ppm</b> = parts per million. For water, 1 ppm ≈ 1 mg/L (milligram of dissolved material per litre).</li>
+      <li><b>WHO taste scale</b>: WHO panels of tasters rated water by TDS — under 300 mg/L excellent, 300–600 good, 600–900 fair, 900–1200 poor, above 1200 unacceptable. This is about <i>taste</i>, not germs.</li>
+      <li><b>Nepal National Drinking Water Quality Standards (2062 B.S. / 2005)</b>: TDS 1000 mg/L; turbidity 5 NTU (10 NTU accepted only where no alternative exists); pH 6.5–8.5.</li>
+      <li><b>NTU</b> = Nephelometric Turbidity Unit, how strongly water scatters light. Our sensor gives a <i>voltage</i>, not NTU, so we compare with our own clear-water reference (see calibration slide).</li>
+      <li>The OLED values in the picture are an <b>example layout</b>, not a measured result.</li>
+    </ul>
+    <h4>If asked</h4><p>“Why no verdict?” — Honest engineering: a 'safe' label from a ±10 % sensor that cannot detect bacteria could hurt someone.</p>
+  </div>
+</section>
+
+<!-- ===================== 12 · TDS ===================== -->
+<section class="slide" data-section="3 · Main Tech · 2 min" data-title="TDS: counting dissolved salts">
+  <div class="slide-header reveal r1"><h2 class="slide-title">TDS: Counting Dissolved Salts with <em>Electricity</em></h2></div>
+  <div class="body">
+    <div class="row" style="flex:1; align-items:center;">
+      <div class="reveal r2" style="width:760px; flex:none;">
+<svg class="diagram" id="svg-tds" viewBox="0 0 760 450" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two electrodes in water with ions carrying current">
+<path d="M115 150 H645 V360 Q645 395 610 395 H150 Q115 395 115 360Z" fill="rgba(76,195,255,.18)"/>
+<path d="M110 70 V360 Q110 400 150 400 H610 Q650 400 650 360 V70" fill="none" stroke="#4cc3ff" stroke-width="5" stroke-linecap="round"/>
+<rect x="250" y="40" width="26" height="290" rx="6" fill="#ffc24a"/><rect x="484" y="40" width="26" height="290" rx="6" fill="#ffc24a"/>
+<text x="263" y="30" text-anchor="middle" font-size="24" font-weight="700" style="fill:#ffc24a">electrode</text>
+<text x="497" y="30" text-anchor="middle" font-size="24" font-weight="700" style="fill:#ffc24a">electrode</text>
+<g font-size="24" font-weight="800" text-anchor="middle">
+<circle cx="190" cy="210" r="18" fill="#4cc3ff"/><text x="190" y="219" style="fill:#04101f">+</text>
+<circle cx="335" cy="305" r="18" fill="#4cc3ff"/><text x="335" y="314" style="fill:#04101f">+</text>
+<circle cx="425" cy="195" r="18" fill="#4cc3ff"/><text x="425" y="204" style="fill:#04101f">+</text>
+<circle cx="580" cy="335" r="18" fill="#4cc3ff"/><text x="580" y="344" style="fill:#04101f">+</text>
+<circle cx="590" cy="205" r="18" fill="#4cc3ff"/><text x="590" y="214" style="fill:#04101f">+</text>
+<circle cx="175" cy="320" r="18" fill="#ff6b7a"/><text x="175" y="329" style="fill:#04101f">−</text>
+<circle cx="370" cy="235" r="18" fill="#ff6b7a"/><text x="370" y="244" style="fill:#04101f">−</text>
+<circle cx="440" cy="335" r="18" fill="#ff6b7a"/><text x="440" y="344" style="fill:#04101f">−</text>
+<circle cx="560" cy="265" r="18" fill="#ff6b7a"/><text x="560" y="274" style="fill:#04101f">−</text>
+<circle cx="325" cy="185" r="18" fill="#ff6b7a"/><text x="325" y="194" style="fill:#04101f">−</text>
+</g>
+<defs><marker id="ta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#ffc24a"/></marker></defs>
+<path d="M284 270 H476" stroke="#ffc24a" stroke-width="5" stroke-dasharray="14 10" fill="none" marker-end="url(#ta)" marker-start="url(#ta)"/>
+<text x="380" y="438" text-anchor="middle" font-size="26" font-weight="600">more ions → more current → higher TDS</text>
+</svg>
+      </div>
+      <div class="grow">
+        <ul class="dots reveal r3">
+          <li>Dissolved salts split into charged particles called <span class="k">ions</span>.</li>
+          <li>Pure water barely conducts. <b>More ions = more current.</b></li>
+          <li>The module sends a small <span class="s">AC signal</span> across two electrodes and outputs a voltage (0–2.3 V).</li>
+          <li>AC avoids corroding the pins and making bubbles.</li>
+          <li>The ESP32 converts that voltage to <span class="a">ppm</span> (ppm ≈ ½ × conductivity in µS/cm).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="notes"><span class="time">⏱ 25 s</span>
+    <h4>Say</h4>
+    <p>“The TDS sensor works because dissolved salts make water conduct electricity. Two metal pins in the water carry a small alternating signal. More dissolved salts means more charged particles, more current, and a higher voltage out. The ESP32 converts that voltage into parts per million.”</p>
+    <h4>Explain every term</h4>
+    <ul>
+      <li><b>Ion</b>: an atom or molecule with an electric charge (+ or −). When table salt dissolves it splits into Na<sup>+</sup> and Cl<sup>−</sup> ions.</li>
+      <li><b>Conductivity (EC)</b>: how well water carries electricity, in µS/cm (microsiemens per centimetre). TDS in ppm ≈ EC × 0.5 for most natural water.</li>
+      <li><b>AC (alternating current)</b>: current that keeps reversing direction. With plain DC the ions would pile up on the pins (polarisation) and corrode them.</li>
+      <li><b>Why this matters</b>: TDS tells you how mineral/salty the water is (taste, and whether it came from salty, polluted or mineral-rich ground). It does <i>not</i> tell you whether germs are present.</li>
+    </ul>
+    <h4>If asked</h4><p>“What does a very high TDS mean?” — Salty, mineral-rich or polluted run-off water. Above about 1000 ppm is over the Nepal limit and tastes poor.</p>
+  </div>
+</section>
+
+<!-- ===================== 13 · TURBIDITY ===================== -->
+<section class="slide" data-section="3 · Main Tech · 2 min" data-title="Turbidity: light through water">
+  <div class="slide-header reveal r1"><h2 class="slide-title">Turbidity: How Much Light <em>Gets Through</em>?</h2></div>
+  <div class="body">
+    <div class="reveal r2">
+<svg class="diagram" id="svg-turb" viewBox="0 0 1720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Clear water lets light through; muddy water scatters it">
+<defs><marker id="ua" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#ffc24a"/></marker></defs>
+<!-- clear panel -->
+<text x="400" y="40" text-anchor="middle" font-size="34" font-weight="800" style="fill:#2de2c8">Clear water</text>
+<rect x="150" y="75" width="500" height="230" rx="14" fill="rgba(76,195,255,.15)" stroke="#4cc3ff" stroke-width="4"/>
+<rect x="30" y="150" width="100" height="80" rx="10" fill="#1b2a44" stroke="#ffc24a" stroke-width="3"/><text x="80" y="198" text-anchor="middle" font-size="24" font-weight="700">IR LED</text>
+<rect x="670" y="150" width="100" height="80" rx="10" fill="#1b2a44" stroke="#ffc24a" stroke-width="3"/><text x="720" y="198" text-anchor="middle" font-size="20" font-weight="700">detector</text>
+<path d="M132 168 H668" stroke="#ffc24a" stroke-width="9" marker-end="url(#ua)"/>
+<path d="M132 190 H668" stroke="#ffc24a" stroke-width="9" marker-end="url(#ua)"/>
+<path d="M132 212 H668" stroke="#ffc24a" stroke-width="9" marker-end="url(#ua)"/>
+<text x="400" y="352" text-anchor="middle" font-size="29" font-weight="700" style="fill:#2de2c8">lots of light arrives → HIGH voltage (≈ 4.1 V)</text>
+<!-- muddy panel -->
+<g transform="translate(920 0)">
+<text x="400" y="40" text-anchor="middle" font-size="34" font-weight="800" style="fill:#ff6b7a">Muddy water</text>
+<rect x="150" y="75" width="500" height="230" rx="14" fill="rgba(196,154,108,.22)" stroke="#4cc3ff" stroke-width="4"/>
+<rect x="30" y="150" width="100" height="80" rx="10" fill="#1b2a44" stroke="#ffc24a" stroke-width="3"/><text x="80" y="198" text-anchor="middle" font-size="24" font-weight="700">IR LED</text>
+<rect x="670" y="150" width="100" height="80" rx="10" fill="#1b2a44" stroke="#ffc24a" stroke-width="3"/><text x="720" y="198" text-anchor="middle" font-size="20" font-weight="700">detector</text>
+<g fill="#c49a6c">
+<circle cx="230" cy="120" r="9"/><circle cx="260" cy="260" r="8"/><circle cx="310" cy="170" r="10"/><circle cx="340" cy="230" r="7"/><circle cx="380" cy="115" r="8"/><circle cx="410" cy="270" r="9"/><circle cx="440" cy="190" r="10"/><circle cx="480" cy="140" r="7"/><circle cx="500" cy="245" r="9"/><circle cx="540" cy="180" r="8"/><circle cx="570" cy="115" r="9"/><circle cx="590" cy="270" r="7"/><circle cx="360" cy="195" r="6"/><circle cx="270" cy="205" r="6"/>
+</g>
+<path d="M132 190 H300" stroke="#ffc24a" stroke-width="7" marker-end="url(#ua)"/>
+<g stroke="#ffc24a" stroke-width="3.5" stroke-opacity=".75" fill="none" marker-end="url(#ua)">
+<path d="M310 170 L350 120"/><path d="M310 170 L360 215"/><path d="M440 190 L490 120"/><path d="M440 190 L480 250"/><path d="M540 180 L590 130"/><path d="M340 230 L300 285"/>
+</g>
+<path d="M575 190 H668" stroke="#ffc24a" stroke-width="3" stroke-opacity=".8" marker-end="url(#ua)"/>
+<text x="400" y="352" text-anchor="middle" font-size="29" font-weight="700" style="fill:#ff6b7a">particles scatter the light → LOW voltage</text>
+</g>
+</svg>
+    </div>
+    <div class="callout reveal r3">Unit: <b>NTU</b> (Nephelometric Turbidity Unit). Our sensor outputs a <b>voltage</b>: higher = clearer. We calibrate it against clear water.</div>
+  </div>
+  <div class="notes"><span class="time">⏱ 25 s</span>
+    <h4>Say</h4>
+    <p>“The turbidity sensor has an infrared light on one side and a light detector on the other. In clear water most of the light reaches the detector, so the voltage is high. In muddy water, tiny particles scatter the light, less arrives, and the voltage falls.”</p>
+    <h4>Explain</h4>
+    <ul>
+      <li><b>Turbidity</b> = cloudiness caused by tiny suspended particles (silt, clay, algae, microbes).</li>
+      <li><b>Infrared (IR)</b> = light our eyes cannot see. <b>Detector</b> = a phototransistor, which passes more current when more light hits it.</li>
+      <li>Datasheet values for this sensor type: about 4.1 V in clear water, falling as water gets cloudier, up to 4.5 V maximum output.</li>
+      <li>Particles can shelter germs from disinfection, which is why clearer water is easier to treat. That is why turbidity is a regulated parameter.</li>
+      <li>Because every sensor unit is a little different, we do <b>not</b> claim exact NTU. We compare with our own “clear water” reading.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== 14 · DS18B20 ===================== -->
+<section class="slide" data-section="3 · Main Tech · 2 min" data-title="DS18B20 digital temperature probe">
+  <div class="slide-header reveal r1"><h2 class="slide-title">DS18B20: A <em>Digital</em> Thermometer</h2></div>
+  <div class="body">
+    <div class="row" style="flex:1; align-items:center;">
+      <div class="reveal r2" style="width:760px; flex:none;">
+<svg class="diagram" id="svg-ds" viewBox="0 0 780 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DS18B20 probe with three wires and a pull-up resistor">
+<rect x="10" y="170" width="200" height="62" rx="31" fill="#9fb4c8" stroke="#eaf6ff" stroke-width="3"/><text x="110" y="210" text-anchor="middle" font-size="26" font-weight="800" style="fill:#04101f">probe</text>
+<path d="M210 201 H260" stroke="#8aa0b8" stroke-width="8" fill="none"/>
+<path d="M260 201 L300 100 M260 201 L300 201 M260 201 L300 302" stroke="#8aa0b8" stroke-width="5" fill="none"/>
+<path d="M300 100 H520" stroke="#ff4d6d" stroke-width="7" fill="none"/>
+<path d="M300 201 H520" stroke="#ffd166" stroke-width="7" fill="none"/>
+<path d="M300 302 H520" stroke="#8aa0b8" stroke-width="7" fill="none"/>
+<text x="535" y="109" font-size="27" font-weight="700" style="fill:#ff7b8f">VCC → 3V3</text>
+<text x="535" y="210" font-size="27" font-weight="700" style="fill:#ffd166">DATA → GPIO4</text>
+<text x="535" y="311" font-size="27" font-weight="700" style="fill:#aebfd0">GND → GND</text>
+<path d="M400 100 V201" stroke="#ffd166" stroke-width="6" fill="none"/>
+<rect x="386" y="126" width="28" height="50" rx="4" fill="#06203a" stroke="#eaf6ff" stroke-width="3"/>
+<circle cx="400" cy="100" r="8" fill="#eaf6ff"/><circle cx="400" cy="201" r="8" fill="#eaf6ff"/>
+<text x="428" y="147" font-size="27" font-weight="800" style="fill:#ffd166">4.7 kΩ</text>
+<text x="428" y="177" font-size="23" style="fill:#9fbbd6">pull-up</text>
+<text x="260" y="385" text-anchor="middle" font-size="24" style="fill:#9fbbd6">red · yellow · black wires of the probe</text>
+</svg>
+      </div>
+      <div class="grow">
+        <ul class="dots reveal r3">
+          <li><b>Digital:</b> it sends the temperature as a number — no ADC needed.</li>
+          <li><span class="k">1-Wire:</span> one data wire; every chip has its own unique ID.</li>
+          <li><b>12-bit:</b> steps of 0.0625 °C · accuracy ±0.5 °C.</li>
+          <li><b>4.7 kΩ pull-up</b> keeps the data line clean.</li>
+          <li><b>Why we need it:</b> TDS changes about <span class="a">2 % per °C</span>, so we correct it.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="notes"><span class="time">⏱ 15 s</span>
+    <h4>Say</h4>
+    <p>“The DS18B20 is a waterproof digital thermometer. It sends the temperature as a number over one wire, and we use it to correct the TDS reading because warm water conducts better than cold water.”</p>
+    <h4>Explain</h4>
+    <ul>
+      <li><b>1-Wire protocol</b>: a way for chips to talk using a single data wire (plus power and ground).</li>
+      <li><b>Pull-up resistor</b>: the data line is “open-drain” — chips can only pull it <i>low</i>. The resistor pulls it back <i>high</i> when nobody is pulling. Without it the library returns −127 °C (“device not found”).</li>
+      <li><b>12-bit resolution</b>: the chip splits its range into fine steps of 0.0625 °C; it takes about 750 ms to measure at this setting.</li>
+    </ul>
+    <h4>If asked</h4><p>“Range?” — −55 °C to +125 °C; ±0.5 °C accuracy between −10 °C and +85 °C. Mountain streams are around 0–15 °C, comfortably in range.</p>
+  </div>
+</section>
+
+<!-- ===================== 15 · MATH ===================== -->
+<section class="slide" data-section="3 · Main Tech · 2 min" data-title="The maths inside the code">
+  <div class="slide-header reveal r1"><h2 class="slide-title">The <em>Maths</em> Inside — With Real Numbers</h2></div>
+  <div class="body">
+    <div class="grid-2" style="flex:1;">
+      <div class="card aqua reveal r2"><h3>① Number → volts</h3><div class="formula">V = ADC × 3.3 ÷ 4095</div><p>ADC reads <b>1240</b> → <span class="a">1.00 V</span></p></div>
+      <div class="card sky reveal r3"><h3>② Temperature fix</h3><div class="formula">V<sub>c</sub> = V ÷ (1 + 0.02 × (T − 25))</div><p>0.80 V at 15 °C → ÷ 0.80 → <span class="a">1.00 V</span></p></div>
+      <div class="card amber reveal r4"><h3>③ Volts → ppm</h3><div class="formula" style="font-size:30px;">TDS = (133.42V³ − 255.86V² + 857.39V) × 0.5</div><p>V = 1.00 → <span class="a">367 ppm</span></p></div>
+      <div class="card violet reveal r5"><h3>④ Safety divider</h3><div class="formula">V<sub>pin</sub> = V × 20k ÷ (10k + 20k)</div><p>4.5 V → <span class="a">3.0 V</span> (code × 1.5 undoes it)</p></div>
+    </div>
+  </div>
+  <div class="notes"><span class="time">⏱ 30 s — pick two tiles to say aloud, the rest are backup</span>
+    <h4>Say</h4>
+    <p>“Inside the code there are four small formulas. First, the ESP32 turns a number from 0 to 4095 into volts. Second, we correct the voltage for water temperature. Third, a standard curve turns volts into ppm. And fourth, a two-resistor divider protects the ESP32 from the turbidity sensor’s higher voltage.”</p>
+    <h4>Explain each in simple words</h4>
+    <ul>
+      <li><b>① ADC</b>: 12 bits → 4096 steps (0…4095) covering 0–3.3 V, so each step is about 0.8 mV. 1240 × 3.3 ÷ 4095 = 0.9993 V ≈ 1.00 V.</li>
+      <li><b>② Temperature compensation</b>: conductivity rises ≈ 2 % per °C above 25 °C. Dividing by the coefficient 1 + 0.02 × (T − 25) gives what the reading <i>would be</i> at 25 °C. At 15 °C the coefficient is 0.80.</li>
+      <li><b>③ Cubic curve</b>: the sensor’s voltage is not perfectly proportional to salt content, so the manufacturer fitted a curve (a cubic polynomial). × 0.5 converts conductivity to TDS. (133.42 − 255.86 + 857.39) × 0.5 = 367.5 ppm.</li>
+      <li><b>④ Voltage divider</b>: two resistors in series share the voltage in proportion to their size. The pin sees 20k ÷ (10k + 20k) = ⅔ of the input. 4.5 V × ⅔ = 3.0 V. The code multiplies by 1.5 to get back to the real sensor voltage.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== 16 · CALIBRATION & PROOF ===================== -->
+<section class="slide" data-section="3 · Main Tech · 2 min" data-title="Calibration and proof it works">
+  <div class="slide-header reveal r1"><h2 class="slide-title">Calibration &amp; <em>Proof It Works</em></h2></div>
+  <div class="body">
+    <div class="row" style="flex:1;">
+      <div class="card aqua reveal r2" style="width:700px; flex:none;">
+        <h3>How we calibrate</h3>
+        <ul class="dots">
+          <li><b>TDS:</b> compare with a TDS pen; factor k = pen ÷ kit.</li>
+          <li><b>Clarity:</b> note the volts in clear bottled water, then add soil step by step.</li>
+          <li><b>Temperature:</b> ice water ≈ 0 °C; check against a thermometer.</li>
+        </ul>
+      </div>
+      <div class="grow reveal r3">
+        <table class="spec results">
+          <thead><tr><th>Test</th><th>Pass if…</th><th class="res">Our reading</th></tr></thead>
+          <tbody>
+            <tr><td>TDS: bottled → tap → salty</td><td>rises in that order</td><td class="res" data-key="t1"></td></tr>
+            <tr><td>Clarity: clear → muddy</td><td>voltage falls</td><td class="res" data-key="t2"></td></tr>
+            <tr><td>Temperature</td><td>within 1 °C of thermometer</td><td class="res" data-key="t3"></td></tr>
+            <tr><td>Same sample × 5</td><td>within 5 %</td><td class="res" data-key="t4"></td></tr>
+            <tr><td>Battery</td><td>stable for 2 hours</td><td class="res" data-key="t5"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="notes"><span class="time">⏱ 30 s</span>
+    <h4>Say</h4>
+    <p>“Sensors need calibration — checking them against something we trust. We compare the TDS with a reference, record the clear-water voltage for turbidity, and check the thermometer in ice water and against a real thermometer. These five tests show the kit behaves sensibly.”</p>
+    <h4>⚠ BEFORE YOU PRESENT — do these tests and type the real results in <span class="mono">script.js</span> (top of the file, <span class="mono">RESULTS</span>)</h4>
+    <ul>
+      <li><b>t1</b> — dip the TDS probe in bottled water, tap water, then tap water with a pinch of salt. Write the three readings. They must rise in that order.</li>
+      <li><b>t2</b> — read the clarity voltage in clear water, then after stirring in a spoon of soil. The voltage must fall.</li>
+      <li><b>t3</b> — put the temperature probe in ice water (should be near 0 °C) and compare with any thermometer.</li>
+      <li><b>t4</b> — measure the same cup of water 5 times; readings should agree within about 5 %.</li>
+      <li><b>t5</b> — run on battery for as long as you can and note how long readings stay stable.</li>
+      <li>The “Our reading” column stays hidden until you add real numbers. <b>Only write what you actually measured</b> — judges may ask you to repeat a test live.</li>
+    </ul>
+    <h4>Explain</h4>
+    <ul>
+      <li><b>Calibration</b> = comparing with a known reference and adjusting. Example of the TDS factor: if the pen says 150 ppm and our kit says 165 ppm, k = 150 ÷ 165 = 0.91, and the code multiplies by k.</li>
+      <li><b>Repeatability</b> = same sample, same answer each time.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== 17 · LIMITS ===================== -->
+<section class="slide" data-section="3 · Main Tech · 2 min" data-title="What the kit cannot tell you">
+  <div class="slide-header reveal r1"><h2 class="slide-title">What It <em>Can’t</em> Tell You — and What To Do</h2></div>
+  <div class="body">
+    <div class="grid-2" style="flex:1;">
+      <div class="card coral reveal r2"><h3>🚫 Cannot detect</h3><ul class="dots"><li><b>Germs:</b> bacteria, viruses, parasites</li><li><b>Chemicals:</b> e.g. arsenic, pesticides</li><li>Anything below sensor accuracy (±10 %)</li></ul></div>
+      <div class="card aqua reveal r3"><h3>✅ So always treat the water</h3><ul class="dots"><li>Pick the <b>clearer, lower-TDS</b> source</li><li>Let cloudy water <b>settle</b>; strain through clean cloth</li><li><b>Boil</b>: rolling boil 1 min (3 min above 2,000 m)</li></ul></div>
+    </div>
+    <p class="muted reveal r4" style="font-size:24px;">Boiling guidance: US CDC (WHO: bring to a rolling boil). Boiling does not remove chemicals.</p>
+  </div>
+  <div class="notes"><span class="time">⏱ 20 s</span>
+    <h4>Say</h4>
+    <p>“We want to be honest about limits. Our kit cannot see germs or chemicals. It helps you choose the better source and tells you how cloudy and mineral-rich the water is. You still need to boil, filter or purify it.”</p>
+    <h4>Explain</h4>
+    <ul>
+      <li><b>Pathogens</b> = disease-causing germs (bacteria, viruses, protozoa such as Giardia). Boiling kills them. Boiling does <i>not</i> remove chemicals.</li>
+      <li>The US CDC says: bring clear water to a rolling boil for 1 minute; at elevations above 6,500 ft (about 2,000 m) boil for 3 minutes. WHO says water can be removed from the heat once it reaches a rolling boil. We quote the stricter CDC advice for trekkers.</li>
+      <li>Cloudy water: let it settle and strain it through a clean cloth first, then boil.</li>
+      <li>This slide shows judges we understand engineering responsibility: an indicator is not a guarantee.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== 18 · FUTURE ===================== -->
+<section class="slide" data-section="4 · Future Improvements · 2 min" data-title="Future improvements">
+  <div class="slide-header reveal r1"><h2 class="slide-title">Future <em>Improvements</em></h2><p class="slide-sub"><span class="tag t1">Low cost</span><span class="tag t2">Innovative</span><span class="tag t3">Useful</span> every idea passes all three tests.</p></div>
+  <div class="body">
+    <div class="qa future" style="gap:8px;">
+      <div class="item reveal r2"><div class="q">1 · Altitude-smart boil timer</div><div class="ans">A BMP280 air-pressure sensor (shares the OLED’s 2 wires) gives altitude → screen says “boil 1 min, or 3 min above 2,000 m”.</div></div>
+      <div class="item reveal r3"><div class="q">2 · Limit lights</div><div class="ans">Green / amber / red LEDs show when a reading crosses the Nepal limit. Can be built before the exhibition.</div></div>
+      <div class="item reveal r4"><div class="q">3 · Trail logbook</div><div class="ans">Save readings with time inside the ESP32, upload on Wi-Fi later — a map of good and bad sources. No extra hardware.</div></div>
+      <div class="item reveal r5"><div class="q">4 · Solar top-up</div><div class="ans">A small 5 V solar panel with a TP4056 charger module keeps the battery topped up on multi-day treks.</div></div>
+      <div class="item reveal r6"><div class="q">5 · pH probe</div><div class="ans">Adds an acidity check — the Nepal standard allows pH 6.5 to 8.5.</div></div>
+    </div>
+  </div>
+  <div class="notes"><span class="time">⏱ 80 s (about 15 s per idea)</span>
+    <h4>Say</h4>
+    <p>“Our five improvements are cheap, clever and useful for trekkers. The one we can build before the exhibition is the three LED limit lights. The most original is the altitude-smart boil timer: air pressure drops as you climb, so a small pressure sensor can tell the device the altitude and remind the trekker to boil longer above 2,000 metres.”</p>
+    <h4>Explain every term</h4>
+    <ul>
+      <li><b>BMP280</b>: a tiny air-pressure + temperature sensor that uses I2C — it can share the OLED’s SDA/SCL wires. Altitude is calculated from pressure.</li>
+      <li><b>LED</b> = light-emitting diode; each needs a small resistor (about 220 Ω–330 Ω) in series.</li>
+      <li><b>ThingSpeak</b> = a free online service that stores sensor readings and draws graphs. <b>TP4056</b> = a small module that charges a Li-ion cell safely from 5 V (USB or solar).</li>
+      <li><b>pH</b> = how acidic or alkaline water is (7 = neutral).</li>
+    </ul>
+    <h4>If asked about cost</h4><p>Each idea is a small add-on. Check local shop prices and quote real numbers; do not guess in front of judges. (The kit’s total cost is optional on the slides — if a judge asks, give your real figure.)</p>
+  </div>
+</section>
+
+<!-- ===================== 19 · CLOSING ===================== -->
+<section class="slide" data-section="Summary" data-title="Summary and questions">
+  <div class="slide-header reveal r1"><h2 class="slide-title">Summary — and <em>Questions?</em></h2></div>
+  <div class="body">
+    <div class="grid-3">
+      <div class="card aqua reveal r2"><div class="num">1</div><h3>Three readings</h3><p>Dissolved solids (TDS), cloudiness and temperature — on one small screen.</p></div>
+      <div class="card sky reveal r3"><div class="num">2</div><h3>Built to travel</h3><p>ESP32 + battery + boost converter. No mains power needed.</p></div>
+      <div class="card amber reveal r4"><div class="num">3</div><h3>Honest tool</h3><p>Readings, not a verdict. Always boil, filter or purify trail water.</p></div>
+    </div>
+    <div class="callout good reveal r5" style="font-size:40px; text-align:center;"><b>Thank you — Team 6</b></div>
+  </div>
+  <div class="notes"><span class="time">⏱ 20 s</span>
+    <h4>Say</h4>
+    <p>“To sum up: three readings, built to travel, and honest about its limits. Thank you — we are happy to take questions.”</p>
+    <h4>Then</h4>
+    <p>Press <b>O</b> (Overview) or go to slide 20 for the Q&amp;A menu. Everyone on the team should be ready to answer questions about <i>any</i> part — read the glossary and Q&amp;A slides together tonight.</p>
+  </div>
+</section>
+
+<!-- ===================== 20 · BACKUP MENU ===================== -->
+<section class="slide" data-section="Backup · Q&amp;A" data-title="Backup menu — questions we may be asked">
+  <div class="slide-header reveal r1"><h2 class="slide-title">Backup: Questions We May Be <em>Asked</em></h2><p class="slide-sub">Tap a card to jump. Press Home to return to the start.</p></div>
+  <div class="body">
+    <div class="grid-4" style="flex:1; grid-template-rows:1fr 1fr;">
+      <a class="card aqua reveal r2" href="#slide-21"><h3>📖 Glossary</h3><p>Every term, in plain words (2 slides)</p></a>
+      <a class="card sky reveal r2" href="#slide-23"><h3>💻 Code walkthrough</h3><p>Line by line (2 slides)</p></a>
+      <a class="card amber reveal r3" href="#slide-25"><h3>🔧 Hardware Q&amp;A</h3><p>ESP32, boost, resistors</p></a>
+      <a class="card violet reveal r3" href="#slide-26"><h3>⚡ Voltage maths</h3><p>Worked calculations (2 slides)</p></a>
+      <a class="card sky reveal r4" href="#slide-28"><h3>🧠 Code &amp; software Q&amp;A</h3><p>setup, loop, libraries</p></a>
+      <a class="card aqua reveal r4" href="#slide-29"><h3>🔬 Science &amp; accuracy</h3><p>TDS, NTU, temperature</p></a>
+      <a class="card coral reveal r5" href="#slide-30"><h3>🛡️ Safety &amp; choices</h3><p>Why no verdict, how to use</p></a>
+      <a class="card amber reveal r5" href="#slide-19"><h3>⏮ Summary slide</h3><p>Back to the end of the talk</p></a>
+    </div>
+  </div>
+  <div class="notes"><h4>How to use</h4><p>During questions, press <b>O</b> to open the overview or tap one of these cards. Whoever knows the topic best answers. Say “that is a good question” and answer in one or two sentences; if you do not know, say so honestly — judges prefer that to a guess.</p></div>
+</section>
+
+<!-- ===================== 21 · GLOSSARY 1 ===================== -->
+<section class="slide" data-section="Backup · Glossary" data-title="Glossary 1: electronics terms">
+  <div class="slide-header reveal r1"><h2 class="slide-title">Glossary 1: <em>Electronics</em> Terms</h2></div>
+  <div class="body"><dl class="gloss reveal r2">
+    <div class="item"><dt>ESP32</dt><dd>A tiny, low-cost computer chip with Wi-Fi and Bluetooth. It runs our program.</dd></div>
+    <div class="item"><dt>GPIO pin</dt><dd>“General-Purpose Input/Output”: a numbered pin where we attach a wire, e.g. GPIO34.</dd></div>
+    <div class="item"><dt>ADC</dt><dd>Analog-to-Digital Converter: turns a smooth voltage into a number (0–4095).</dd></div>
+    <div class="item"><dt>Voltage divider</dt><dd>Two resistors that shrink a voltage by a fixed ratio (4.5 V → 3.0 V).</dd></div>
+    <div class="item"><dt>Boost converter</dt><dd>A circuit that raises voltage — ours turns 3.7 V into 5 V (XL6009).</dd></div>
+    <div class="item"><dt>Pull-up resistor</dt><dd>A resistor that holds a wire “high” (3.3 V) until a chip pulls it low.</dd></div>
+    <div class="item"><dt>I2C / 1-Wire</dt><dd>Ways for chips to talk with few wires: I2C uses 2 (SDA, SCL); 1-Wire uses 1.</dd></div>
+    <div class="item"><dt>Li-ion battery</dt><dd>Rechargeable cell: 4.2 V full, 3.7 V typical, about 3.0 V empty.</dd></div>
+  </dl></div>
+  <div class="notes"><h4>Study tip</h4><p>Pick two terms each and practise saying them without looking. Extra: <b>VIN</b> = 5 V input pin; <b>3V3</b> = 3.3 V output pin; <b>GND</b> = ground (0 V); <b>mA</b> = milliamp; <b>mAh</b> = battery capacity; <b>resistor</b> = a part that limits current, measured in ohms (Ω); kΩ = 1000 Ω.</p></div>
+</section>
+
+<!-- ===================== 22 · GLOSSARY 2 ===================== -->
+<section class="slide" data-section="Backup · Glossary" data-title="Glossary 2: science and code terms">
+  <div class="slide-header reveal r1"><h2 class="slide-title">Glossary 2: <em>Science &amp; Code</em> Terms</h2></div>
+  <div class="body"><dl class="gloss reveal r2">
+    <div class="item"><dt>TDS</dt><dd>Total Dissolved Solids: all the salts and minerals dissolved in water.</dd></div>
+    <div class="item"><dt>ppm (= mg/L)</dt><dd>Parts per million: how much dissolved material per litre. 1 ppm ≈ 1 mg/L.</dd></div>
+    <div class="item"><dt>Conductivity</dt><dd>How well water carries electricity. More dissolved salts = higher.</dd></div>
+    <div class="item"><dt>Turbidity / NTU</dt><dd>Cloudiness from tiny floating particles, measured in NTU.</dd></div>
+    <div class="item"><dt>Calibration</dt><dd>Checking a sensor against a known reference and adjusting it.</dd></div>
+    <div class="item"><dt>Compensation</dt><dd>Correcting a reading to what it would be at 25 °C.</dd></div>
+    <div class="item"><dt>Averaging / filter</dt><dd>Taking many readings and combining them to remove random spikes.</dd></div>
+    <div class="item"><dt>Serial Monitor</dt><dd>A PC text window showing what the ESP32 prints, at 115200 baud (bits per second).</dd></div>
+  </dl></div>
+  <div class="notes"><h4>Study tip</h4><p>Extra: <b>Sketch</b> = an Arduino program. <b>Library</b> = ready-made code someone else wrote (OneWire, DallasTemperature). <b>Arduino IDE</b> = the program we write and upload code with. <b>Datasheet</b> = the maker’s official specification sheet for a part. <b>Median filter</b> = sort the readings and take the middle one (ignores extreme spikes); averaging adds them up and divides.</p></div>
+</section>
+
+<!-- ===================== 23 · CODE 1 ===================== -->
+<section class="slide" data-section="Backup · Code" data-title="Code walkthrough 1: setup and reading">
+  <div class="slide-header reveal r1"><h2 class="slide-title">Code (1/2): <em>Setup &amp; Reading</em></h2></div>
+  <div class="body">
+    <div class="row" style="flex:1; align-items:flex-start;">
+      <div class="code reveal r2" style="width:1060px; flex:none;"><button class="copy">Copy</button>
+<pre style="font-size:26px; line-height:1.32;"><span class="kw">#include</span> &lt;OneWire.h&gt;
+<span class="kw">#include</span> &lt;DallasTemperature.h&gt;
+OneWire bus(<span class="nu">4</span>);              <span class="cm">// DS18B20 data pin</span>
+DallasTemperature probe(&amp;bus);
+
+<span class="kw">float</span> <span class="fn">volts</span>(<span class="kw">int</span> pin) {       <span class="cm">// average of 20 reads</span>
+  <span class="kw">long</span> s = <span class="nu">0</span>;
+  <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; <span class="nu">20</span>; i++) {
+    s += <span class="fn">analogRead</span>(pin);    <span class="cm">// number 0-4095</span>
+    <span class="fn">delay</span>(<span class="nu">5</span>);
+  }
+  <span class="kw">return</span> s / <span class="nu">20.0</span> * <span class="nu">3.3</span> / <span class="nu">4095.0</span>;  <span class="cm">// -&gt; volts</span>
+}
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  Serial.<span class="fn">begin</span>(<span class="nu">115200</span>);
+  probe.<span class="fn">begin</span>();
+}</pre></div>
+      <div class="grow reveal r3">
+        <ul class="dots">
+          <li><span class="k">#include</span> loads ready-made libraries for the DS18B20.</li>
+          <li><span class="k">OneWire bus(4)</span>: temperature wire is on GPIO4.</li>
+          <li><span class="k">volts(pin)</span>: read 20 times, average, turn 0–4095 into 0–3.3 V.</li>
+          <li><span class="k">setup()</span> runs <b>once</b> at power-on.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="notes"><h4>Line by line (plain words)</h4>
+    <ul>
+      <li><b>#include</b>: “bring in this ready-made toolbox.” OneWire lets the ESP32 speak the 1-Wire protocol; DallasTemperature adds easy temperature commands.</li>
+      <li><b>OneWire bus(4);</b> creates a bus object on GPIO4. <b>DallasTemperature probe(&amp;bus);</b> makes a probe that uses that bus. The <b>&amp;</b> means “the address of”.</li>
+      <li><b>float</b> = a number with decimals. <b>int</b> = whole number. <b>long</b> = a larger whole number (so the sum of 20 readings cannot overflow).</li>
+      <li><b>for loop</b>: repeats the lines inside 20 times; <b>s +=</b> adds each reading to the running total <b>s</b>.</li>
+      <li><b>delay(5)</b>: wait 5 ms so the analog input settles between readings.</li>
+      <li><b>return s / 20.0 * 3.3 / 4095.0</b>: average = total ÷ 20; convert to volts = average × 3.3 ÷ 4095.</li>
+      <li><b>Serial.begin(115200)</b>: open the text link to the PC at 115200 baud.</li>
+    </ul>
+    <h4>⚠ Check</h4><p>This slide shows the <b>core logic</b>. Open your real sketch in the Arduino IDE and make sure these lines match it (pin numbers, library names). Your real file also contains OLED setup lines that depend on your OLED library — ask the teammate who uploaded the code to show you those.</p></div>
+</section>
+
+<!-- ===================== 24 · CODE 2 ===================== -->
+<section class="slide" data-section="Backup · Code" data-title="Code walkthrough 2: the main loop">
+  <div class="slide-header reveal r1"><h2 class="slide-title">Code (2/2): <em>The Main Loop</em></h2></div>
+  <div class="body">
+    <div class="row" style="flex:1; align-items:flex-start;">
+      <div class="code reveal r2" style="width:1060px; flex:none;"><button class="copy">Copy</button>
+<pre style="font-size:26px; line-height:1.32;"><span class="kw">void</span> <span class="fn">loop</span>() {
+  probe.<span class="fn">requestTemperatures</span>();
+  <span class="kw">float</span> T = probe.<span class="fn">getTempCByIndex</span>(<span class="nu">0</span>);  <span class="cm">// °C</span>
+
+  <span class="cm">// TDS on pin 34, corrected to 25 °C</span>
+  <span class="kw">float</span> v = <span class="fn">volts</span>(<span class="nu">34</span>) / (<span class="nu">1.0</span> + <span class="nu">0.02</span> * (T - <span class="nu">25</span>));
+
+  <span class="cm">// voltage -&gt; ppm (standard curve)</span>
+  <span class="kw">float</span> tds = (<span class="nu">133.42</span>*v*v*v
+             - <span class="nu">255.86</span>*v*v
+             + <span class="nu">857.39</span>*v) * <span class="nu">0.5</span>;
+
+  <span class="cm">// turbidity on pin 35, undo the divider</span>
+  <span class="kw">float</span> turb = <span class="fn">volts</span>(<span class="nu">35</span>) * <span class="nu">1.5</span>;
+
+  <span class="fn">drawReadings</span>(tds, turb, T);  <span class="cm">// OLED</span>
+  <span class="fn">delay</span>(<span class="nu">1000</span>);
+}</pre></div>
+      <div class="grow reveal r3">
+        <ul class="dots">
+          <li><span class="k">loop()</span> repeats <b>forever</b>.</li>
+          <li><span class="k">T</span>: temperature from the DS18B20.</li>
+          <li><span class="k">v</span>: TDS voltage, corrected for temperature.</li>
+          <li><span class="k">tds</span>: the cubic curve × 0.5 gives ppm.</li>
+          <li><span class="k">turb × 1.5</span>: undoes the 10k/20k divider.</li>
+          <li><span class="k">drawReadings</span> shows 3 lines on the OLED.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="notes"><h4>Line by line (plain words)</h4>
+    <ul>
+      <li><b>requestTemperatures()</b>: tell the probe “measure now”. <b>getTempCByIndex(0)</b>: read the first probe’s result in °C.</li>
+      <li><b>volts(34) / (1.0 + 0.02 * (T − 25))</b>: read the TDS voltage and divide by the temperature coefficient (see Maths slide).</li>
+      <li><b>tds = (133.42v³ − 255.86v² + 857.39v) × 0.5</b>: the standard curve for analog TDS sensors. <b>v*v*v</b> means v cubed. The 0.5 converts conductivity to TDS.</li>
+      <li><b>volts(35) * 1.5</b>: the divider cut the voltage to ⅔, so multiply by 1.5 (= 3 ÷ 2) to restore it.</li>
+      <li><b>drawReadings(...)</b>: a function that prints the three values on the OLED (its exact lines depend on the OLED library). <b>delay(1000)</b>: wait one second, then <b>loop()</b> starts again.</li>
+    </ul>
+    <h4>⚠ Check</h4><p>Compare with your real sketch. If yours uses a median filter or a different TDS pin/calibration factor, say so honestly when asked — the logic is the same.</p></div>
+</section>
+
+<!-- ===================== 25 · Q&A HARDWARE ===================== -->
+<section class="slide" data-section="Backup · Q&amp;A" data-title="Q&A: hardware">
+  <div class="slide-header reveal r1"><h2 class="slide-title">Q&amp;A: <em>Hardware</em></h2></div>
+  <div class="body"><div class="qa reveal r2">
+    <div class="item"><div class="q">Why ESP32 and not an Arduino Uno?</div><div class="ans">12-bit ADC (4096 steps vs 1024), faster (240 MHz) and built-in Wi-Fi/Bluetooth for future logging — at a similar low price.</div></div>
+    <div class="item"><div class="q">What does the XL6009 do?</div><div class="ans">Boosts 3.7 V to a steady 5 V for the ESP32 VIN pin and the turbidity sensor. A trimmer sets it; we adjust to 5.00 V with a multimeter first.</div></div>
+    <div class="item"><div class="q">Why a 4.7 kΩ resistor on the temperature probe?</div><div class="ans">The 1-Wire data line needs a pull-up to 3.3 V. Without it the code reads −127 °C (“sensor not found”).</div></div>
+    <div class="item"><div class="q">Why not run everything from the 3.3 V pin?</div><div class="ans">The turbidity module needs 5 V (about 40 mA). TDS, DS18B20 and OLED do run on 3.3 V.</div></div>
+    <div class="item"><div class="q">Can the electronics get wet?</div><div class="ans">No — only the three probes go in the water. Boards stay dry in a sealed box.</div></div>
+  </div></div>
+  <div class="notes"><p>Anyone can answer these. Keep answers to two sentences, then offer to show the circuit diagram (slide 7).</p></div>
+</section>
+
+<!-- ===================== 26 · Q&A VOLTAGE 1 ===================== -->
+<section class="slide" data-section="Backup · Q&amp;A" data-title="Q&A: voltage calculations 1">
+  <div class="slide-header reveal r1"><h2 class="slide-title">Voltage Maths <em>(1/2)</em>: Sensors</h2></div>
+  <div class="body"><div class="qa reveal r2">
+    <div class="item"><div class="q">How does the ESP32 turn a voltage into a number?</div><div class="ans">12-bit ADC: 4096 steps over 0–3.3 V, so V = ADC × 3.3 ÷ 4095 (one step ≈ 0.8 mV). ADC 1240 → <b>1.00 V</b>.</div></div>
+    <div class="item"><div class="q">Why the 10 kΩ / 20 kΩ divider?</div><div class="ans">Pins tolerate 3.3 V max; the sensor gives up to 4.5 V. V<sub>pin</sub> = 4.5 × 20 ÷ 30 = <b>3.0 V</b>. Code × 1.5 undoes it.</div></div>
+    <div class="item"><div class="q">What does the pin see in clear water?</div><div class="ans">Sensor ≈ 4.1 V → 4.1 × ⅔ = 2.73 V → ADC ≈ <b>3390</b>.</div></div>
+    <div class="item"><div class="q">Worked TDS example?</div><div class="ans">1.00 V at 25 °C: (133.42 − 255.86 + 857.39) × 0.5 = <b>367 ppm</b>.</div></div>
+    <div class="item"><div class="q">Worked temperature correction?</div><div class="ans">Raw 0.80 V at 15 °C: factor = 1 + 0.02 × (15 − 25) = 0.80; 0.80 ÷ 0.80 = 1.00 V → 367 ppm.</div></div>
+  </div></div>
+  <div class="notes"><p>Practise saying one worked example aloud. Remember: divider ratio = R2 ÷ (R1 + R2), where R2 is the resistor to ground (20 kΩ).</p></div>
+</section>
+
+<!-- ===================== 27 · Q&A VOLTAGE 2 ===================== -->
+<section class="slide" data-section="Backup · Q&amp;A" data-title="Q&A: voltage calculations 2 (power)">
+  <div class="slide-header reveal r1"><h2 class="slide-title">Voltage Maths <em>(2/2)</em>: Power</h2></div>
+  <div class="body"><div class="qa reveal r2">
+    <div class="item"><div class="q">How is the boost output set?</div><div class="ans">XL6009: V<sub>out</sub> ≈ 1.25 × (1 + R1 ÷ R2). The trimmer changes the ratio; we tune it to 5.00 V with a multimeter.</div></div>
+    <div class="item"><div class="q">Why does the battery supply more current than the load?</div><div class="ans">P<sub>in</sub> = P<sub>out</sub> ÷ efficiency. 5 V × 0.15 A = 0.75 W; at 85 % → 0.88 W; ÷ 3.7 V ≈ <b>0.24 A</b>.</div></div>
+    <div class="item"><div class="q">How long does the battery last?</div><div class="ans">1.2 Ah ÷ 0.24 A ≈ 5 h ideal; ≈ <b>4 h</b> with 80 % usable. (Estimate — measure it!)</div></div>
+    <div class="item"><div class="q">What are the battery’s voltage limits?</div><div class="ans">4.2 V full, 3.7 V typical, about 3.0 V empty. Never discharge below ~3.0 V.</div></div>
+    <div class="item"><div class="q">How much current does the pull-up use?</div><div class="ans">3.3 V ÷ 4700 Ω ≈ <b>0.7 mA</b>, only when the line is pulled low — negligible.</div></div>
+  </div></div>
+  <div class="notes"><p>The 150 mA load is an assumption: ESP32 about 80 mA, turbidity about 40 mA, OLED about 15 mA, TDS and DS18B20 a few mA. If you measure the real current with a multimeter, replace the numbers and say so — that is a stronger answer than an estimate.</p></div>
+</section>
+
+<!-- ===================== 28 · Q&A CODE ===================== -->
+<section class="slide" data-section="Backup · Q&amp;A" data-title="Q&A: code and software">
+  <div class="slide-header reveal r1"><h2 class="slide-title">Q&amp;A: <em>Code &amp; Software</em></h2></div>
+  <div class="body"><div class="qa reveal r2" style="gap:10px;">
+    <div class="item" style="padding:10px 26px;"><div class="q">setup() versus loop()?</div><div class="ans">setup() runs once at power-on; loop() repeats forever.</div></div>
+    <div class="item" style="padding:10px 26px;"><div class="q">Why average 20 readings?</div><div class="ans">ESP32 analog readings are noisy; averaging smooths spikes. delay(5) lets the input settle.</div></div>
+    <div class="item" style="padding:10px 26px;"><div class="q">What does analogRead() return?</div><div class="ans">A number 0–4095 for 0–3.3 V (12-bit).</div></div>
+    <div class="item" style="padding:10px 26px;"><div class="q">Where does the cubic formula come from?</div><div class="ans">It is the standard voltage-to-TDS curve for analog TDS sensors; we check it by calibration.</div></div>
+    <div class="item" style="padding:10px 26px;"><div class="q">Why GPIO34 and GPIO35?</div><div class="ans">Input-only ADC1 pins — made for analog sensors, and ADC1 works even with Wi-Fi on.</div></div>
+    <div class="item" style="padding:10px 26px;"><div class="q">Serial Monitor and 115200 baud?</div><div class="ans">Baud = bits per second. The ESP32 prints text; Arduino IDE shows it on the PC for debugging.</div></div>
+  </div></div>
+  <div class="notes"><p>Extra: libraries used are OneWire and DallasTemperature (DS18B20) and an OLED library. The code is written in C++ with the Arduino framework, uploaded with the Arduino IDE over USB.</p></div>
+</section>
+
+<!-- ===================== 29 · Q&A SCIENCE ===================== -->
+<section class="slide" data-section="Backup · Q&amp;A" data-title="Q&A: science and accuracy">
+  <div class="slide-header reveal r1"><h2 class="slide-title">Q&amp;A: <em>Science &amp; Accuracy</em></h2></div>
+  <div class="body"><div class="qa reveal r2" style="gap:10px;">
+    <div class="item" style="padding:10px 26px;"><div class="q">Is low TDS the same as safe water?</div><div class="ans">No. TDS counts dissolved salts and minerals, not germs.</div></div>
+    <div class="item" style="padding:10px 26px;"><div class="q">How accurate is the kit?</div><div class="ans">Datasheet: TDS ±10 % of full scale, DS18B20 ±0.5 °C; turbidity is relative. An indicator, not a lab instrument.</div></div>
+    <div class="item" style="padding:10px 26px;"><div class="q">Why does temperature change the TDS reading?</div><div class="ans">Water conducts about 2 % more per °C, so we correct to 25 °C.</div></div>
+    <div class="item" style="padding:10px 26px;"><div class="q">ppm or mg/L?</div><div class="ans">In water they are practically equal: 1 ppm ≈ 1 mg/L.</div></div>
+    <div class="item" style="padding:10px 26px;"><div class="q">What is NTU?</div><div class="ans">Nephelometric Turbidity Unit — how strongly water scatters light. Nepal’s limit is 5 NTU.</div></div>
+    <div class="item" style="padding:10px 26px;"><div class="q">Why does a TDS probe use AC?</div><div class="ans">DC would corrode the pins and make bubbles; AC reverses direction thousands of times a second.</div></div>
+  </div></div>
+  <div class="notes"><p>Limits quoted: Nepal National Drinking Water Quality Standards 2062 (2005): turbidity 5 NTU (10 only if no alternative), TDS 1000 mg/L, pH 6.5–8.5. WHO taste scale for TDS: under 300 excellent, 300–600 good, 600–900 fair, 900–1200 poor, over 1200 unacceptable.</p></div>
+</section>
+
+<!-- ===================== 30 · Q&A SAFETY ===================== -->
+<section class="slide" data-section="Backup · Q&amp;A" data-title="Q&A: safety and design choices">
+  <div class="slide-header reveal r1"><h2 class="slide-title">Q&amp;A: <em>Safety &amp; Design Choices</em></h2></div>
+  <div class="body"><div class="qa reveal r2">
+    <div class="item"><div class="q">Why no “safe / unsafe” message?</div><div class="ans">Our sensors cannot detect germs or chemicals and have ±10 % error. A false “safe” could hurt someone.</div></div>
+    <div class="item"><div class="q">So how should a trekker use it?</div><div class="ans">Choose the clearer, lower-TDS source → let cloudy water settle and strain it → boil, filter or purify.</div></div>
+    <div class="item"><div class="q">How long should water be boiled?</div><div class="ans">Rolling boil 1 minute; 3 minutes above 2,000 m (6,500 ft) — CDC. WHO: a rolling boil is enough.</div></div>
+    <div class="item"><div class="q">What would you improve first?</div><div class="ans">The altitude-smart boil reminder and the limit lights — both cheap and useful.</div></div>
+    <div class="item"><div class="q">What are the limits of your kit?</div><div class="ans">Boards are not waterproof, turbidity needs calibration, battery life is estimated, and readings are indicators only.</div></div>
+  </div></div>
+  <div class="notes"><p>Tone: calm and honest. If a judge asks something you do not know, say “we have not tested that yet, but we would check it by …”. If asked about cost, give your real total figure — it is optional on the slides.</p></div>
+</section>
+
+</div><!-- /slides -->
+
+  <div id="counter"></div>
+  <button class="nav-btn" id="prev" aria-label="Previous slide">← Prev</button>
+  <button class="nav-btn" id="next" aria-label="Next slide">Next →</button>
+
+  <div id="overview">
+    <button class="close" id="overview-close">Close (Esc)</button>
+    <h2>All slides</h2>
+    <div class="grid" id="overview-grid"></div>
+  </div>
+
+</div><!-- /stage -->
+</div><!-- /viewport -->
+<aside id="notes" aria-label="Teammate notes"><div id="notes-body"></div></aside>
+<script src="script.js"></script>
+</body>
+</html>

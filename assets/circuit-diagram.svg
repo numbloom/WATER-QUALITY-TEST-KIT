@@ -1,0 +1,105 @@
+<svg id="svg-circuit" viewBox="0 0 1720 745" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circuit diagram of the water quality test kit"><style>text{fill:#eaf6ff;font-family:"Segoe UI",Arial,sans-serif}</style><rect width="100%" height="100%" fill="#06203a"/>
+<style>
+  .w{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+  .blk{fill:rgba(255,255,255,.08);stroke:#4cc3ff;stroke-width:3}
+  .esp{fill:rgba(45,226,200,.10);stroke:#2de2c8;stroke-width:4}
+  .pt{font-size:25px;font-weight:600}
+  .ttl{font-size:30px;font-weight:800}
+  .sm{font-size:23px;font-weight:600;fill:#ffd166}
+  .res{fill:#06203a;stroke:#eaf6ff;stroke-width:3}
+  .dot{fill:#eaf6ff}
+</style>
+<!-- power wires -->
+<path class="w" style="stroke:#ff8f5a" d="M170 160 H250"/>
+<path class="w" style="stroke:#8aa0b8" d="M170 225 H250"/>
+<path class="w" style="stroke:#ff4d6d" d="M470 160 H700"/>
+<path class="w" style="stroke:#8aa0b8" d="M470 225 H700"/>
+<path class="w" style="stroke:#ff4d6d" d="M600 160 V430 H470"/>
+<path class="w" style="stroke:#8aa0b8" d="M470 485 H560 V225"/>
+<circle class="dot" cx="600" cy="160" r="8"/><circle class="dot" cx="560" cy="225" r="8"/>
+<!-- turbidity signal + divider -->
+<path class="w" style="stroke:#ff8ad8" d="M470 545 H510"/>
+<path class="w" style="stroke:#ff8ad8" d="M590 545 H700"/>
+<path class="w" style="stroke:#ff8ad8" d="M640 545 V580"/>
+<path class="w" style="stroke:#8aa0b8" d="M640 640 V662"/>
+<path class="w" style="stroke:#8aa0b8" d="M618 662 H662 M626 674 H654 M634 686 H646"/>
+<rect class="res" x="510" y="531" width="80" height="28" rx="4"/>
+<rect class="res" x="628" y="580" width="24" height="60" rx="4"/>
+<circle class="dot" cx="640" cy="545" r="8"/>
+<text class="sm" x="550" y="516" text-anchor="middle">10 kΩ</text>
+<text class="sm" x="618" y="616" text-anchor="end">20 kΩ</text>
+<text class="sm" x="250" y="712">divider: 4.5 V → 3.0 V</text>
+<!-- 3.3 V and GND rails (right) -->
+<path class="w" style="stroke:#ffd166" d="M1000 100 H1300"/>
+<path class="w" style="stroke:#ffd166" d="M1050 100 V485"/>
+<path class="w" style="stroke:#ffd166" d="M1050 300 H1300"/>
+<path class="w" style="stroke:#ffd166" d="M1050 485 H1300"/>
+<path class="w" style="stroke:#8aa0b8" d="M1000 140 H1300"/>
+<path class="w" style="stroke:#8aa0b8" d="M1090 140 V525"/>
+<path class="w" style="stroke:#8aa0b8" d="M1090 380 H1300"/>
+<path class="w" style="stroke:#8aa0b8" d="M1090 525 H1300"/>
+<circle class="dot" cx="1050" cy="100" r="8"/><circle class="dot" cx="1050" cy="300" r="8"/><circle class="dot" cx="1050" cy="485" r="8"/>
+<circle class="dot" cx="1090" cy="140" r="8"/><circle class="dot" cx="1090" cy="380" r="8"/><circle class="dot" cx="1090" cy="525" r="8"/>
+<!-- signals -->
+<path class="w" style="stroke:#2de2c8" d="M1000 190 H1300"/>
+<path class="w" style="stroke:#7ee081" d="M1000 340 H1300"/>
+<path class="w" style="stroke:#ffd166" d="M1240 300 V340"/>
+<rect class="res" x="1228" y="308" width="24" height="24" rx="4"/>
+<circle class="dot" cx="1240" cy="300" r="8"/><circle class="dot" cx="1240" cy="340" r="8"/>
+<text class="sm" x="1216" y="327" text-anchor="end">4.7 kΩ</text>
+<path class="w" style="stroke:#4cc3ff" d="M1000 570 H1300"/>
+<path class="w" style="stroke:#b39dff" d="M1000 610 H1300"/>
+
+<!-- battery -->
+<rect class="blk" x="20" y="110" width="150" height="150" rx="14" style="stroke:#ff8f5a"/>
+<text class="ttl" x="95" y="160" text-anchor="middle">Li-ion</text>
+<text class="pt" x="95" y="195" text-anchor="middle">3.7 V</text>
+<text class="pt" x="95" y="228" text-anchor="middle">1200 mAh</text>
+<text class="pt" x="182" y="150" style="fill:#ff8f5a">+</text><text class="pt" x="182" y="216" style="fill:#8aa0b8">−</text>
+<!-- XL6009 -->
+<rect class="blk" x="250" y="95" width="220" height="190" rx="14" style="stroke:#ff4d6d"/>
+<text class="ttl" x="360" y="135" text-anchor="middle">XL6009</text>
+<text class="pt" x="360" y="268" text-anchor="middle">boost 3.7 → 5 V</text>
+<text class="pt" x="262" y="167">IN+</text><text class="pt" x="262" y="232">IN−</text>
+<text class="pt" x="458" y="167" text-anchor="end">OUT+</text><text class="pt" x="458" y="232" text-anchor="end">OUT−</text>
+<!-- turbidity -->
+<rect class="blk" x="250" y="345" width="220" height="295" rx="14" style="stroke:#ff8ad8"/>
+<text class="ttl" x="268" y="388">Turbidity</text>
+<text class="pt" x="268" y="418">sensor</text>
+<text class="pt" x="458" y="437" text-anchor="end">VCC</text>
+<text class="pt" x="458" y="492" text-anchor="end">GND</text>
+<text class="pt" x="458" y="552" text-anchor="end">A0</text>
+<text class="pt" x="458" y="607" text-anchor="end" style="fill:#9fbbd6">D0 · not used</text>
+<!-- ESP32 -->
+<rect class="esp" x="700" y="40" width="300" height="650" rx="20"/>
+<text class="ttl" x="850" y="430" text-anchor="middle">ESP32</text>
+<text class="pt" x="850" y="464" text-anchor="middle">WROOM DevKit</text>
+<text class="pt" x="715" y="167">VIN (5 V)</text>
+<text class="pt" x="715" y="232">GND</text>
+<text class="pt" x="715" y="552">GPIO35</text>
+<text class="pt" x="985" y="107" text-anchor="end">3V3</text>
+<text class="pt" x="985" y="147" text-anchor="end">GND</text>
+<text class="pt" x="985" y="197" text-anchor="end">GPIO34</text>
+<text class="pt" x="985" y="347" text-anchor="end">GPIO4</text>
+<text class="pt" x="985" y="577" text-anchor="end">GPIO21</text>
+<text class="pt" x="985" y="617" text-anchor="end">GPIO22</text>
+<!-- TDS -->
+<rect class="blk" x="1300" y="60" width="260" height="155" rx="14" style="stroke:#2de2c8"/>
+<text class="ttl" x="1545" y="100" text-anchor="end">TDS</text><text class="pt" x="1545" y="132" text-anchor="end">sensor</text>
+<text class="pt" x="1314" y="107">+</text><text class="pt" x="1314" y="147">−</text><text class="pt" x="1314" y="197">A</text>
+<!-- DS18B20 -->
+<rect class="blk" x="1300" y="260" width="260" height="160" rx="14" style="stroke:#7ee081"/>
+<text class="ttl" x="1545" y="300" text-anchor="end">DS18B20</text><text class="pt" x="1545" y="332" text-anchor="end">temp probe</text>
+<text class="pt" x="1314" y="307">VCC</text><text class="pt" x="1314" y="347">DATA</text><text class="pt" x="1314" y="387">GND</text>
+<!-- OLED -->
+<rect class="blk" x="1300" y="450" width="260" height="215" rx="14"/>
+<text class="ttl" x="1545" y="492" text-anchor="end">OLED</text><text class="pt" x="1545" y="524" text-anchor="end">1.3″ I2C</text>
+<text class="pt" x="1314" y="492">VCC</text><text class="pt" x="1314" y="532">GND</text><text class="pt" x="1314" y="577">SDA</text><text class="pt" x="1314" y="617">SCL</text>
+<!-- legend -->
+<g class="pt">
+  <path class="w" style="stroke:#ff4d6d" d="M1080 715 H1120"/><text x="1130" y="723">5 V</text>
+  <path class="w" style="stroke:#ffd166" d="M1220 715 H1260"/><text x="1270" y="723">3.3 V</text>
+  <path class="w" style="stroke:#ff8f5a" d="M1370 715 H1410"/><text x="1420" y="723">3.7 V</text>
+  <path class="w" style="stroke:#8aa0b8" d="M1520 715 H1560"/><text x="1570" y="723">GND</text>
+</g>
+</svg>

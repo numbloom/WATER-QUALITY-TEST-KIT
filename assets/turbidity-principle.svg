@@ -1,0 +1,28 @@
+<svg id="svg-turb" viewBox="0 0 1720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Clear water lets light through; muddy water scatters it"><style>text{fill:#eaf6ff;font-family:"Segoe UI",Arial,sans-serif}</style><rect width="100%" height="100%" fill="#06203a"/>
+<defs><marker id="ua" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#ffc24a"/></marker></defs>
+<!-- clear panel -->
+<text x="400" y="40" text-anchor="middle" font-size="34" font-weight="800" style="fill:#2de2c8">Clear water</text>
+<rect x="150" y="75" width="500" height="230" rx="14" fill="rgba(76,195,255,.15)" stroke="#4cc3ff" stroke-width="4"/>
+<rect x="30" y="150" width="100" height="80" rx="10" fill="#1b2a44" stroke="#ffc24a" stroke-width="3"/><text x="80" y="198" text-anchor="middle" font-size="24" font-weight="700">IR LED</text>
+<rect x="670" y="150" width="100" height="80" rx="10" fill="#1b2a44" stroke="#ffc24a" stroke-width="3"/><text x="720" y="198" text-anchor="middle" font-size="20" font-weight="700">detector</text>
+<path d="M132 168 H668" stroke="#ffc24a" stroke-width="9" marker-end="url(#ua)"/>
+<path d="M132 190 H668" stroke="#ffc24a" stroke-width="9" marker-end="url(#ua)"/>
+<path d="M132 212 H668" stroke="#ffc24a" stroke-width="9" marker-end="url(#ua)"/>
+<text x="400" y="352" text-anchor="middle" font-size="29" font-weight="700" style="fill:#2de2c8">lots of light arrives → HIGH voltage (≈ 4.1 V)</text>
+<!-- muddy panel -->
+<g transform="translate(920 0)">
+<text x="400" y="40" text-anchor="middle" font-size="34" font-weight="800" style="fill:#ff6b7a">Muddy water</text>
+<rect x="150" y="75" width="500" height="230" rx="14" fill="rgba(196,154,108,.22)" stroke="#4cc3ff" stroke-width="4"/>
+<rect x="30" y="150" width="100" height="80" rx="10" fill="#1b2a44" stroke="#ffc24a" stroke-width="3"/><text x="80" y="198" text-anchor="middle" font-size="24" font-weight="700">IR LED</text>
+<rect x="670" y="150" width="100" height="80" rx="10" fill="#1b2a44" stroke="#ffc24a" stroke-width="3"/><text x="720" y="198" text-anchor="middle" font-size="20" font-weight="700">detector</text>
+<g fill="#c49a6c">
+<circle cx="230" cy="120" r="9"/><circle cx="260" cy="260" r="8"/><circle cx="310" cy="170" r="10"/><circle cx="340" cy="230" r="7"/><circle cx="380" cy="115" r="8"/><circle cx="410" cy="270" r="9"/><circle cx="440" cy="190" r="10"/><circle cx="480" cy="140" r="7"/><circle cx="500" cy="245" r="9"/><circle cx="540" cy="180" r="8"/><circle cx="570" cy="115" r="9"/><circle cx="590" cy="270" r="7"/><circle cx="360" cy="195" r="6"/><circle cx="270" cy="205" r="6"/>
+</g>
+<path d="M132 190 H300" stroke="#ffc24a" stroke-width="7" marker-end="url(#ua)"/>
+<g stroke="#ffc24a" stroke-width="3.5" stroke-opacity=".75" fill="none" marker-end="url(#ua)">
+<path d="M310 170 L350 120"/><path d="M310 170 L360 215"/><path d="M440 190 L490 120"/><path d="M440 190 L480 250"/><path d="M540 180 L590 130"/><path d="M340 230 L300 285"/>
+</g>
+<path d="M575 190 H668" stroke="#ffc24a" stroke-width="3" stroke-opacity=".8" marker-end="url(#ua)"/>
+<text x="400" y="352" text-anchor="middle" font-size="29" font-weight="700" style="fill:#ff6b7a">particles scatter the light → LOW voltage</text>
+</g>
+</svg>
